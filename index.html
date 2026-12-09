@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE LAND OF GODS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070605;--ink:#0d0b08;--line:#2f2619;--line2:#5a4628;
+  --gold:#d4ad62;--gold-l:#f3dfae;--gold-d:#8c6a32;--text:#ebe3d1;--mute:#988c76;
+  --lapis:#1a3b78;--lapis-d:#0f2248;--turq:#4fb0a5;--carnelian:#a8432f;
+  --foil:linear-gradient(100deg,#8c6a32 0%,#f6e3b0 18%,#c9a157 32%,#fff4d2 46%,#b48a43 60%,#f3dca4 78%,#8c6a32 100%);
+  --glyph:'Noto Sans Egyptian Hieroglyphs','Segoe UI Historic',serif;
+  --deco:'Cinzel Decorative','Cinzel',serif;
+  --cap:'Cinzel','Cormorant Garamond',serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:300 15px/1.95 'Noto Serif KR',serif;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 90% 55% at 50% -5%,#3a2a12aa,transparent 70%),radial-gradient(ellipse 70% 45% at 50% 115%,#1a3b7844,transparent 70%)}
+#dust{position:fixed;inset:0;z-index:1;pointer-events:none}
+header,main,footer{position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.glyph{font-family:var(--glyph);font-weight:400;line-height:1}
+
+/* 금박 + 빛 흐름 */
+.foil{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{from{background-position:0% 0}to{background-position:220% 0}}
+
+/* ── 왕족 목걸이(우세크) 띠 ── */
+.collar{height:22px;position:relative;
+  background:
+   linear-gradient(var(--gold),var(--gold)) top/100% 2px no-repeat,
+   linear-gradient(var(--gold-d),var(--gold-d)) 0 9px/100% 1px no-repeat,
+   repeating-linear-gradient(90deg,#c99a48 0 9px,var(--lapis) 9px 13px,#e2bd72 13px 22px,var(--turq) 22px 26px,#c99a48 26px 35px,var(--carnelian) 35px 39px) 0 3px/100% 6px no-repeat,
+   radial-gradient(circle at 50% 30%,#f6dfa1 0 2px,#a5803f 3px,transparent 4px) 0 10px/13px 12px repeat-x}
+.frieze{overflow:hidden;white-space:nowrap;font-family:var(--glyph);font-size:15px;letter-spacing:14px;color:#d4ad6230;padding:7px 0;user-select:none}
+
+/* ═══ 헤더 ═══ */
+header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,#070605fa,#070605ea);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{text-align:center;padding:13px 0 0;font:700 14px var(--deco);letter-spacing:6px}
+nav{display:flex;justify-content:center;gap:6px;padding:12px 12px 10px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:9px;padding-top:4px;min-width:70px;color:var(--mute);transition:color .3s}
+.medal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative;transition:transform .35s;
+  background:radial-gradient(circle at 50% 40%,#1d170e,#0c0a07);box-shadow:inset 0 0 0 1px var(--line2)}
+.medal:before{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px dashed #d4ad6200;transition:.4s}
+.medal .hg{width:23px;height:23px;fill:var(--gold);transition:.35s;position:relative;display:block}
+.tab .lb{font-size:11px;letter-spacing:1.5px;white-space:nowrap}
+.tab:hover{color:var(--gold-l)}
+.tab:hover .medal{transform:translateY(-2px)}
+.tab:hover .medal:before{border-color:#d4ad6277;animation:spin 8s linear infinite}
+.tab[aria-selected=true]{color:var(--gold-l)}
+.tab[aria-selected=true] .medal{background:var(--foil);background-size:220% 100%;animation:sheen 6s linear infinite;box-shadow:0 0 26px #d4ad6266}
+.tab[aria-selected=true] .medal:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--gold);box-sizing:border-box;pointer-events:none}
+.tab[aria-selected=true] .medal .hg{fill:#1a1309}
+.tab:focus-visible .medal{outline:1px solid var(--gold-l);outline-offset:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 탭 전환 금빛 섬광 */
+#flash{position:fixed;inset:0;z-index:35;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 30%,#f6dfa155,#d4ad6218 40%,transparent 70%)}
+#flash.go{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+
+/* ═══ 공통 ═══ */
+.panel{display:none}
+.panel.on{display:block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.wrap{max-width:1100px;margin:auto;padding:80px 26px 110px}
+.head{text-align:center;margin-bottom:58px}
+.eyebrow{font:500 12px var(--cap);letter-spacing:6px;color:#b38f50;text-transform:uppercase}
+h1,h2{font-weight:500;margin:0}
+h2{font:600 clamp(38px,5.8vw,60px)/1.1 var(--serif);margin:14px 0 0}
+h2 small{display:block;font:italic 400 19px var(--serif);color:var(--mute);letter-spacing:1px;margin-top:12px;-webkit-text-fill-color:var(--mute)}
+h3{font-weight:600;color:var(--gold);font-size:17px;margin:0 0 8px}
+p{margin:0 0 14px}
+.muted{color:var(--mute)}
+.center{text-align:center}
+.block{margin-top:68px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px auto 0;color:var(--gold);max-width:460px}
+.orn:before,.orn:after{content:'';flex:1;height:7px;background:
+  linear-gradient(var(--gold-d),var(--gold-d)) center/100% 1px no-repeat,
+  radial-gradient(circle,var(--gold) 0 1.6px,transparent 2px) 0 50%/12px 7px repeat-x;
+  -webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+.orn:after{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold);flex:none;box-shadow:0 0 10px #d4ad6299}
+.orn .glyph{font-size:24px;text-shadow:0 0 14px #d4ad6288}
+.lead{font:italic 500 26px/1.6 var(--serif);text-align:center;max-width:760px;margin:0 auto 22px}
+.lead-kr{font-size:16.5px;line-height:2.05;color:#ddd2bb;text-align:center;max-width:760px;margin:0 auto 16px}
+
+/* 금 장식 프레임 */
+.frame{position:relative;background:linear-gradient(170deg,#1a140c,#0d0b08);
+  border:1px solid transparent;border-image:linear-gradient(135deg,#f3dfae,#8c6a32 30%,#d4ad62 50%,#6e5226 70%,#f3dfae) 1}
+.frame:before{content:'';position:absolute;inset:6px;border:1px solid #d4ad6226;pointer-events:none;z-index:1}
+.frame>.cn{position:absolute;width:26px;height:26px;z-index:2;pointer-events:none;color:var(--gold)}
+.frame>.cn svg{width:100%;height:100%;display:block}
+.cn.tl{top:-7px;left:-7px}.cn.tr{top:-7px;right:-7px;transform:scaleX(-1)}
+.cn.bl{bottom:-7px;left:-7px;transform:scaleY(-1)}.cn.br{bottom:-7px;right:-7px;transform:scale(-1)}
+
+/* 이미지 자리 */
+.ph{position:relative;background:#100d09 center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
+.ph:not(.has-img){background-image:repeating-linear-gradient(135deg,transparent 0 16px,#d4ad6208 16px 17px),radial-gradient(circle at 50% 45%,#2c2113,#0e0b08 70%)}
+.ph .glyph{font-size:54px;color:#d4ad6250;position:relative}
+.ph .lbl{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:500 10px var(--cap);letter-spacing:4px;color:#7a6643}
+.ph.has-img>*{display:none}
+.ph:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff3d222 48%,transparent 60%);transform:translateX(-100%);transition:transform 1.1s ease;pointer-events:none}
+.frame:hover .ph:after{transform:translateX(100%)}
+
+/* ═══ 초청장 ═══ */
+.hero{position:relative;min-height:calc(100vh - 128px);display:grid;place-content:center;text-align:center;padding:70px 20px 120px;overflow:hidden;
+  background:
+   radial-gradient(1.2px 1.2px at 12% 18%,#f3dfae99,transparent),radial-gradient(1px 1px at 82% 12%,#f3dfaebb,transparent),
+   radial-gradient(1.4px 1.4px at 70% 30%,#f3dfae77,transparent),radial-gradient(1px 1px at 24% 40%,#f3dfae88,transparent),
+   radial-gradient(1px 1px at 90% 46%,#f3dfae66,transparent),radial-gradient(1.2px 1.2px at 6% 60%,#f3dfae66,transparent),
+   radial-gradient(1px 1px at 40% 8%,#f3dfaeaa,transparent),radial-gradient(1px 1px at 58% 16%,#f3dfae77,transparent),
+   radial-gradient(ellipse 70% 30% at 50% 100%,#d4ad6230,transparent 70%),
+   linear-gradient(180deg,#07091200,#0a0e1c66 60%,#14100a 100%)}
+.hero.has-img{background-size:cover;background-position:center}
+.hero.has-img:before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,#070605a0 0%,#070605f2 80%)}
+.hero>*{position:relative;z-index:3}
+.horizon{position:absolute;left:0;right:0;bottom:16%;height:1px;z-index:2;background:linear-gradient(90deg,transparent,#d4ad62,#fff1c4,#d4ad62,transparent);box-shadow:0 0 30px 4px #d4ad6255}
+.disk{position:absolute;left:50%;top:47%;width:min(680px,100vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.disk i{position:absolute;border-radius:50%}
+.disk .rays{inset:0;background:repeating-conic-gradient(from 0deg,#d4ad6218 0 1.1deg,transparent 1.1deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 28%,#000 31%,#000 52%,transparent 70%);mask:radial-gradient(circle,transparent 28%,#000 31%,#000 52%,transparent 70%);animation:spin 180s linear infinite}
+.disk .r1{inset:15%;border:1px solid #d4ad6240}
+.disk .r2{inset:10%;border:1px dashed #d4ad622c;animation:spin 240s linear infinite reverse}
+.disk .core{inset:30%;background:radial-gradient(circle at 50% 50%,#f6dfa140,#d4ad6214 50%,transparent 70%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.7}}
+.pillar{position:absolute;top:0;bottom:0;width:64px;z-index:2;display:flex;justify-content:center;overflow:hidden;
+  border-left:1px solid #d4ad6233;border-right:1px solid #d4ad6233;background:linear-gradient(90deg,#d4ad6206,#d4ad620f,#d4ad6206)}
+.pillar.l{left:4%}.pillar.r{right:4%}
+.pillar div{writing-mode:vertical-rl;font-family:var(--glyph);font-size:22px;letter-spacing:10px;color:#d4ad6240;animation:climb 60s linear infinite;white-space:nowrap}
+.pillar.r div{animation-direction:reverse}
+@keyframes climb{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.wsun{width:min(520px,86vw);margin:0 auto;filter:drop-shadow(0 0 18px #d4ad6255)}
+.wsun svg{width:100%;display:block}
+.hero h1{font:700 clamp(50px,10.5vw,124px)/.95 var(--deco);letter-spacing:3px;margin:22px 0 26px;filter:drop-shadow(0 6px 30px #d4ad6240)}
+.hero .welcome{font-size:17px;letter-spacing:4px;color:#efe4cb}
+.hero .meta{font:500 12px var(--cap);letter-spacing:7px;color:var(--mute);margin-top:12px}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:42px;padding:16px 40px;color:#1a1309;background:var(--foil);background-size:220% 100%;animation:sheen 6s linear infinite;
+  font:700 13px var(--cap);letter-spacing:5px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.cta:before{content:'';position:absolute;inset:4px;border:1px solid #1a130966;clip-path:inherit}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 40px #d4ad6255}
+.index{max-width:1100px;margin:0 auto;padding:70px 26px 100px}
+.index-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.index-grid .jump{flex:0 0 calc((100% - 42px)/4);flex-direction:column;align-items:flex-start;gap:14px;padding:24px 24px 22px}
+.index-grid .jump .glyph{width:auto;text-align:left;height:34px;display:flex;align-items:center}
+.index-grid .jump .arr{position:absolute;right:22px;top:24px;margin:0}
+.jump small{white-space:nowrap}
+.jump{display:flex;align-items:center;gap:18px;padding:26px;text-align:left;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#17120b,#0c0a07);border:1px solid var(--line);transition:border-color .35s,transform .35s}
+.jump:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#d4ad6222 50%,transparent 70%);transform:translateX(-110%);transition:transform .9s}
+.jump:hover{border-color:var(--gold);transform:translateY(-3px)}
+.jump:hover:before{transform:translateX(110%)}
+.jump .glyph{font-size:30px;color:var(--gold);width:40px;text-align:center}
+.jump b{display:block;font-weight:600;color:var(--gold-l);font-size:16px}
+.jump small{font:500 10px var(--cap);letter-spacing:2px;color:var(--mute)}
+.jump .arr{margin-left:auto;color:var(--gold-d);font-family:var(--serif);font-size:22px;transition:transform .3s}
+.jump:hover .arr{transform:translateX(4px);color:var(--gold)}
+
+/* ═══ 세계관 ═══ */
+.wide{aspect-ratio:21/9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);position:relative;padding:8px 0}
+.stats:before,.stats:after{content:'';position:absolute;left:0;right:0;height:22px}
+.stats:before{top:-22px}
+.stat{text-align:center;padding:38px 10px;position:relative}
+.stat+.stat:before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:1px;background:linear-gradient(transparent,var(--gold-d),transparent)}
+.stat .num{font:700 62px/1 var(--deco)}
+.stat b{display:block;color:var(--gold-l);font-weight:600;margin-top:14px;letter-spacing:2px}
+.stat small{color:var(--mute);font-size:12.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pair .frame{padding:42px 38px 34px}
+.pair .k{font:500 11px var(--cap);letter-spacing:4px;color:var(--turq)}
+.pair h3{font:600 30px var(--serif);color:var(--gold-l);margin:8px 0 16px}
+.pair .fine{display:block;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.omen{background:linear-gradient(170deg,#1f110c,#0d0907)!important;border-image:linear-gradient(135deg,#e7a68c,#5a2418 35%,#a8432f 55%,#3d150d 75%,#e7a68c) 1!important}
+.omen .k{color:#d27e64}.omen h3{color:#efc2ad}.omen .cn{color:#c26a52}
+
+/* ═══ 신계 율법 ═══ */
+.codex{padding:0;background:linear-gradient(180deg,#1b140b,#0b0907 60%)!important}
+.codex-top{text-align:center;padding:52px 30px 38px;position:relative;z-index:3;
+  background:radial-gradient(ellipse 60% 80% at 50% 0%,#d4ad6222,transparent 70%)}
+.codex .k{font:500 11px var(--cap);letter-spacing:5px;color:var(--turq)}
+.codex-title{display:inline-block;margin:18px 0 6px;padding:8px 46px;border-top:1px solid var(--gold-d);border-bottom:1px solid var(--gold-d)}
+.codex-title span{font:700 clamp(34px,5vw,48px)/1.3 'Noto Serif KR',serif;letter-spacing:6px}
+.codex-sub{font:italic 500 18px var(--serif);color:#c9a157;letter-spacing:3px}
+.codex-pre{margin:26px auto 0;font-size:16.5px;line-height:2;color:#efe4cb;max-width:620px}
+.articles{position:relative;z-index:3;padding:14px 40px 10px}
+.art{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
+.art:last-child{border-bottom:0}
+.art-no span{display:block;font:700 26px/1.2 'Noto Serif KR',serif;letter-spacing:2px}
+.art-no small{display:block;margin-top:6px;font-size:13px;color:var(--mute);letter-spacing:1px}
+.art ul{list-style:none;margin:0;padding:0}
+.art li{position:relative;padding:0 0 10px 24px;color:#ddd2bb;font-size:15.5px}
+.art li:before{content:'';position:absolute;left:2px;top:.85em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.art li b{color:var(--gold-l);font-weight:600}
+.codex-note{position:relative;z-index:3;margin:10px 40px 44px;padding:34px 36px;border:1px solid #5a2c22;background:linear-gradient(170deg,#1d100b,#0c0807)}
+.codex-note .q{font:italic 500 24px/1.6 var(--serif);margin:14px 0 20px}
+.codex-note p{color:#dccfb6;font-size:15px}
+.codex-note .fine2{margin:20px 0 0;padding-top:16px;border-top:1px solid #3a2118;font-size:13.5px;color:#b9a88c}
+.codex-note .fine2 .glyph{color:var(--gold);margin-right:6px}
+@media(max-width:700px){
+  .articles{padding:10px 22px}
+  .art{grid-template-columns:1fr;gap:10px;padding:24px 0}
+  .codex-note{margin:10px 18px 30px;padding:26px 22px}
+  .codex-title{padding:8px 20px}
+}
+
+/* ═══ 궁전 ═══ */
+.floors{display:flex;justify-content:center;margin:0 auto 38px;width:max-content;max-width:100%;overflow-x:auto;border:1px solid var(--gold-d);padding:4px;gap:4px;background:#0c0a07}
+.fl{padding:10px 24px;font:600 13px var(--cap);letter-spacing:3px;color:var(--mute);transition:.25s;white-space:nowrap}
+.fl:hover{color:var(--gold-l)}
+@media(max-width:560px){.floors{width:100%;justify-content:space-between}.fl{flex:1;padding:10px 4px;letter-spacing:1px;font-size:12px}}
+.fl[aria-selected=true]{background:var(--foil);background-size:220% 100%;animation:sheen 6s linear infinite;color:#1a1309}
+.fpane{display:none;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start}
+.fpane.on{display:grid;animation:rise .6s ease both}
+.fpane .ph{aspect-ratio:4/3}
+.fpane .lv{font:700 64px/1 var(--deco)}
+.fpane h3{font:600 26px var(--serif);color:var(--gold-l);margin:10px 0 18px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:12px;margin-top:24px;border:1px solid var(--line2);background:#0b0907}
+.plan span{padding:13px 4px;text-align:center;font-size:12px;line-height:1.4;background:#191410;color:#cdbfa3;transition:background .25s}
+.plan span:hover{background:#2a2013;color:#fff}
+.plan .hall{background:linear-gradient(160deg,#7a5c2c,#3d2d15);color:#fff1cf;font-weight:600;box-shadow:inset 0 0 0 1px #d4ad6266}
+.note{margin-top:60px;text-align:center;font-size:14px;color:var(--mute);padding:20px 0 0}
+
+.pgh{margin:34px 0 12px;font-size:16px;font-weight:600;color:var(--gold-l);letter-spacing:1px}
+.pgh span{font:500 11px var(--cap);letter-spacing:4px;color:var(--turq);margin-right:12px}
+.posgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pos{padding:16px 20px;border:1px solid var(--line);background:linear-gradient(160deg,#16110a,#0b0907);transition:border-color .3s}
+.pos:hover{border-color:var(--line2)}
+.pos b{display:block;font-size:15.5px;font-weight:600;color:#ecdfc4}
+.pos b em{font:normal 500 11px 'Noto Serif KR',serif;color:#1a1309;background:var(--foil);padding:1px 7px;margin-left:8px;vertical-align:2px}
+.pos span{display:block;font-size:13px;line-height:1.7;color:#a99c84;margin-top:4px;word-break:keep-all}
+@media(max-width:700px){.posgrid{grid-template-columns:1fr}}
+/* ═══ 일정 ═══ */
+.legend{display:flex;justify-content:center;gap:22px;margin:34px 0 30px;font-size:13px;color:var(--mute)}
+.lg:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px;border:1px solid var(--line2)}
+.lg.event:before{background:var(--foil);border-color:var(--gold)}
+.lg.gods:before{background:#1d3f80;border-color:#4f78c4}
+.days{border-top:1px solid var(--gold-d)}
+.day{display:grid;grid-template-columns:96px 1fr 170px;gap:24px;align-items:center;padding:22px 18px;border-bottom:1px solid var(--line);position:relative;transition:background .3s}
+.day:hover{background:linear-gradient(90deg,#d4ad620c,transparent 70%)}
+.dn{text-align:center}
+.dn small{display:block;font:500 10px var(--cap);letter-spacing:4px;color:#7a6643}
+.dn span{display:block;font:700 30px/1.2 var(--deco)}
+.dk{font-size:12px;color:var(--mute);letter-spacing:1px}
+.dk em{font:normal 600 10px var(--cap);letter-spacing:3px;margin-right:10px;padding:2px 8px;border:1px solid var(--line2);color:#a99573}
+.day h4{margin:6px 0 4px;font:600 20px 'Noto Serif KR',serif;color:#e9ddc3;letter-spacing:1px}
+.day h4 span{font:italic 500 17px var(--serif);color:var(--mute);margin-left:12px;letter-spacing:.5px}
+.day p{margin:0;font-size:14px;line-height:1.8;color:#bfb49d}
+.dl{text-align:right;font-size:12.5px;color:#8a7550;letter-spacing:.5px}
+.day.free .dn span{opacity:.55}
+.day.event{background:linear-gradient(90deg,#d4ad6214,transparent 75%)}
+.day.event:before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--foil)}
+.day.event h4{color:var(--gold-l);font-size:22px}
+.day.event .dk em{background:var(--foil);color:#1a1309;border-color:var(--gold)}
+.day.event p{color:#ddd2bb}
+.day.gods{background:linear-gradient(90deg,#1d3f8026,transparent 75%)}
+.day.gods:before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;background:#4f78c4}
+.day.gods .dk em{background:#1d3f80;color:#dfe8ff;border-color:#4f78c4}
+.day.gods h4{color:#cfdcff}
+.preentry{margin:34px auto 0;max-width:820px;padding:26px 30px}
+.preentry .pe-k{font:600 11px var(--cap);letter-spacing:4px;color:var(--gold);text-align:center;margin-bottom:16px}
+.preentry .pe-row{display:flex;gap:28px;align-items:center}
+.preentry .pe-num{flex:0 0 130px;text-align:center;border-right:1px solid var(--line2);padding-right:24px}
+.preentry .pe-num span{font:700 44px/1 var(--deco)}
+.preentry .pe-num em{font:normal 400 20px var(--serif);color:var(--mute);margin-left:4px}
+.preentry .pe-num small{display:block;margin-top:8px;font-size:12px;color:var(--mute);letter-spacing:1px}
+.preentry .pe-num small b{color:var(--gold-l);margin-left:4px}
+.preentry p{margin:0 0 6px;font-size:14px;line-height:1.8;color:#d9cdb2}
+.preentry p.muted{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:560px){.preentry{padding:22px 18px}.preentry .pe-row{flex-direction:column;gap:14px}.preentry .pe-num{border-right:0;border-bottom:1px solid var(--line2);padding:0 0 14px;flex:none;width:100%}}
+.demiNote{margin:30px auto 0;max-width:820px;padding:22px 28px;text-align:center;border-color:#8a3b2f}
+.demiNote .pe-k{font:600 11px var(--cap);letter-spacing:4px;color:#d98b74;margin-bottom:12px}
+.demiNote p{margin:0;font-size:14px;line-height:1.9;color:#d9cdb2}
+.demiNote b{color:var(--gold-l)}
+.demiNote p.dn-sub{margin-top:12px;padding-top:12px;border-top:1px solid var(--line2);font-size:13px;color:var(--mute)}
+.day.pre{border-bottom:1px dashed var(--gold-d);margin-bottom:10px;background:repeating-linear-gradient(135deg,#d4ad6208 0 10px,transparent 10px 20px)}
+.day.pre .dn span{font-size:20px;letter-spacing:1px}
+.day.pre .dk em{border-style:dashed;color:var(--gold-l);border-color:var(--gold-d)}
+.day.pre h4{color:var(--gold-l)}
+.sched-date{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.sched-date span{border:1px solid var(--gold-d);padding:9px 18px;font-size:13px;color:#d9cdb2;letter-spacing:1px;background:#0c0a07}
+.sched-date b{font:600 10px var(--cap);letter-spacing:3px;color:var(--gold);margin-right:10px}
+@media(max-width:700px){.day{grid-template-columns:64px 1fr;gap:14px;padding:18px 10px}.dl{grid-column:2;text-align:left}.dn span{font-size:24px}.day h4 span{display:block;margin:2px 0 0}}
+
+/* ═══ 신격 리스트 ═══ */
+.reserved{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;padding:20px 26px;margin:0 auto;max-width:840px}
+.reserved .k{font:500 11px var(--cap);letter-spacing:4px;color:var(--turq)}
+.reserved b{font-weight:600;color:var(--gold-l);letter-spacing:1px}
+.reserved button{font:600 11px var(--cap);letter-spacing:3px;color:var(--gold);border-bottom:1px solid var(--gold-d);padding-bottom:2px}
+.listtitle{text-align:center;margin:62px 0 24px}
+.list{position:relative}
+.row{display:grid;grid-template-columns:70px minmax(150px,1.1fr) 1.6fr 1fr;align-items:center;gap:18px;padding:20px 16px;border-bottom:1px solid var(--line);position:relative;transition:background .4s}
+.row:before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--foil);transform:scaleY(0);transition:transform .35s}
+.row:hover{background:linear-gradient(90deg,#d4ad6214,transparent 70%)}
+.row:hover:before{transform:scaleY(1)}
+.row .n{font:700 22px var(--deco);color:var(--gold-d);transition:color .3s}
+.row:hover .n{color:var(--gold-l)}
+.row .nm b{display:block;font-size:18px;font-weight:600;color:var(--gold-l);letter-spacing:1px}
+.row .nm small{font:500 10.5px var(--cap);letter-spacing:4px;color:var(--mute)}
+.row .dm{font-size:14.5px;color:#ddd2bb}
+.row .sy{font-size:13px;color:var(--mute);text-align:right}
+.row .sy:before{content:'◆';font-size:7px;color:var(--gold-d);margin-right:8px;vertical-align:2px}
+.row.closed{opacity:.55}
+.row.closed:hover{opacity:.8}
+.row .cl{display:inline-block;margin-left:10px;padding:1px 9px;font:normal 600 10.5px 'Noto Serif KR',serif;letter-spacing:1px;color:#1a1309;background:var(--foil);vertical-align:3px}
+.listhead{display:grid;grid-template-columns:70px minmax(150px,1.1fr) 1.6fr 1fr;gap:18px;padding:0 16px 12px;font:500 10.5px var(--cap);letter-spacing:4px;color:#7a6643}
+.listhead span:last-child{text-align:right}
+
+/* ═══ 운영진 ═══ */
+.hsel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 60px}
+.hb{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border:1px solid var(--line);background:linear-gradient(160deg,#16110a,#0b0907);text-align:left;transition:border-color .3s,background .3s,transform .3s}
+.hb .th{width:58px;height:58px;border-radius:50%;flex:none;background:#1a140c center 14%/cover no-repeat;box-shadow:0 0 0 2px #070605,0 0 0 3px var(--line2);transition:box-shadow .3s}
+.hb b{display:block;color:var(--gold-l);font-size:16px;font-weight:600;letter-spacing:1px}
+.hb small{display:block;font:600 10px var(--cap);letter-spacing:3px;color:var(--mute)}
+.hb:hover{border-color:var(--line2);transform:translateY(-2px)}
+.hb[aria-selected=true]{border-color:var(--gold);background:linear-gradient(160deg,#2a1f10,#0d0b08);box-shadow:0 0 0 1px var(--gold) inset,0 14px 40px #d4ad621a}
+.hb[aria-selected=true] .th{box-shadow:0 0 0 2px #070605,0 0 0 4px var(--gold),0 0 18px #d4ad6266}
+.host{display:none;grid-template-columns:310px minmax(0,1fr);gap:60px;align-items:start}
+@media(max-height:860px){.aside{position:static!important}}
+.host.on{display:grid;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.aside{position:sticky;top:160px;text-align:center}
+.portrait{padding:0;perspective:900px}
+.pstack{position:relative}
+.pstack>.ph+.ph{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.pstack.alt>.ph+.ph{opacity:1}
+.ptog{display:flex;justify-content:center;margin:22px auto 0;width:max-content;border:1px solid var(--gold-d);padding:3px;gap:3px;background:#0c0a07}
+.ptog button{padding:7px 16px;font-size:12.5px;letter-spacing:1px;color:var(--mute);transition:.25s}
+.ptog button:hover{color:var(--gold-l)}
+.ptog button[aria-pressed=true]{background:var(--foil);background-size:220% 100%;animation:sheen 6s linear infinite;color:#1a1309;font-weight:600}
+.plate{position:relative;margin-top:40px;padding:38px 20px 0;text-align:center;
+  background:linear-gradient(180deg,#1c150b,#0c0a07);border:1px solid transparent;border-image:linear-gradient(180deg,#d4ad62,#5a4628 60%,#2f2619) 1}
+.plate:before{content:'';position:absolute;inset:5px;border:1px solid #d4ad621f;pointer-events:none}
+.seal{position:absolute;left:50%;top:-27px;width:54px;height:54px;margin-left:-27px;border-radius:50%;display:grid;place-items:center;
+  background:var(--foil);background-size:220% 100%;animation:sheen 6s linear infinite;box-shadow:0 0 0 3px #070605,0 0 0 4px var(--gold),0 0 24px #d4ad6255}
+.seal .hg{width:28px;height:28px;fill:#1a1309;display:block}
+.pn{font:700 clamp(30px,3.4vw,40px)/1.2 'Noto Serif KR',serif;letter-spacing:8px;padding-left:8px}
+.pe{font:600 12px var(--cap);letter-spacing:9px;padding-left:9px;color:#9c8762;margin-top:6px}
+.pdiv{display:flex;align-items:center;gap:10px;margin:18px 22px 0}
+.pdiv:before,.pdiv:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-d))}
+.pdiv:after{transform:scaleX(-1)}
+.pdiv i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.hrow{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px 20px}
+.hrow small{font:600 9.5px var(--cap);letter-spacing:3px;color:var(--turq);padding:3px 8px;border:1px solid #4fb0a555}
+.hrow b{font-size:16px;font-weight:600;color:var(--gold-l);letter-spacing:2px}
+.hrow span{font:600 10.5px var(--cap);letter-spacing:3px;color:var(--mute)}
+.plate.solo{padding-bottom:22px}
+.hmain .role{margin-top:14px}
+.secnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.secnav button{font-size:12.5px;padding:5px 15px;border:1px solid var(--line2);border-radius:30px;color:#d8cdb6;transition:.25s}
+.secnav button:hover{border-color:var(--gold);color:var(--gold-l);background:#d4ad6210}
+.sec{margin-top:60px;scroll-margin-top:170px}
+.sec-h{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;margin-bottom:22px;border-bottom:1px solid var(--gold-d)}
+.sec-h .no{font:700 18px var(--deco);color:var(--gold-d)}
+.sec-h h4{margin:0;font:600 22px 'Noto Serif KR',serif;color:var(--gold-l);letter-spacing:1px}
+.sec-h small{margin-left:auto;font:500 10.5px var(--cap);letter-spacing:4px;color:var(--turq)}
+.sec p{font-size:15.5px;line-height:2.05;color:#ddd2bb}
+.hname{margin-top:14px;font-size:13px;color:var(--mute);letter-spacing:1px}
+.hname b{display:block;font:600 22px 'Noto Serif KR',serif;color:var(--gold-l);letter-spacing:3px;margin-top:2px}
+.hname small{font:600 11px var(--cap);letter-spacing:5px;color:#8a7550}
+.mood{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mood span{font-size:12.5px;padding:4px 14px;border:1px solid var(--line2);border-radius:30px;color:var(--gold);background:#d4ad620a}
+.pw{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pw>div{padding:20px 22px;border:1px solid var(--line);background:linear-gradient(160deg,#16110a,#0b0907);position:relative;transition:border-color .3s}
+.pw>div:hover{border-color:var(--line2)}
+.pw .n{font:700 13px var(--deco);color:var(--gold-d);letter-spacing:2px}
+.pw b{display:block;font-size:16.5px;color:var(--gold-l);margin:4px 0 8px;letter-spacing:1px}
+.pw p{margin:0;font-size:14px!important;line-height:1.85!important;color:#cfc4ad!important}
+.lim{list-style:none;margin:0;padding:18px 24px;border:1px solid #5a2c22;background:linear-gradient(170deg,#1d100b,#0c0807)}
+.lim li{position:relative;padding:6px 0 6px 26px;font-size:15px;color:#dccfb6}
+.lim li:before{content:'✕';position:absolute;left:0;top:7px;font-size:11px;color:#c26a52}
+.traits{list-style:none;margin:0;padding:0}
+.traits li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--line);font-size:15.5px;color:#ddd2bb}
+.traits li:last-child{border-bottom:0}
+.traits li:before{content:'';position:absolute;left:3px;top:1.35em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+@media(max-width:560px){.pw{grid-template-columns:1fr}}
+.epi{font:italic 500 20px var(--serif);color:#c9a157;letter-spacing:1px;margin-top:6px}
+.prof{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--gold-d)}
+.prof dt,.prof dd{margin:0;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.prof dt{font-size:12.5px;color:#8a7550;letter-spacing:1px;white-space:nowrap;padding-left:4px}
+.prof dd{color:#e2d8c2}
+.prof dd small{color:var(--mute);margin-left:8px;font-size:12.5px}
+.quote{margin:20px 0 6px;padding:18px 24px;border-left:2px solid var(--gold);background:linear-gradient(90deg,#d4ad6212,transparent);font:italic 500 19px/1.7 'Noto Serif KR',serif;color:var(--gold-l)}
+.quote small{display:block;font:normal 400 12.5px 'Noto Serif KR',serif;color:var(--mute);margin-top:6px}
+.corp p.corp-desc+p.corp-desc{margin-top:-6px}
+.pre-sep{margin:110px 0}
+.hempty{margin-top:56px;padding:28px;border:1px dashed var(--line2);text-align:center;color:var(--mute);font-size:14px}
+.tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.portrait .ph{aspect-ratio:3/4}
+.portrait .ph .glyph{font-size:88px}
+.host .k{font:500 11px var(--cap);letter-spacing:5px;color:var(--turq)}
+.cartouche{display:inline-flex;align-items:center;margin:16px 0 6px;padding:8px 44px 8px 30px;border:2px solid var(--gold);border-radius:999px;position:relative;
+  box-shadow:0 0 0 4px #070605,0 0 0 5px #d4ad6255,0 0 30px #d4ad6222 inset}
+.cartouche:after{content:'';position:absolute;right:-12px;top:14%;bottom:14%;width:5px;border:2px solid var(--gold);border-left:0;border-radius:0 3px 3px 0;background:#070605}
+.cartouche span{font:700 clamp(42px,6vw,70px)/1.15 'Noto Serif KR',serif}
+.host .en{font:700 15px var(--deco);letter-spacing:8px;color:var(--mute);margin-top:6px}
+.host .role{display:inline-block;margin:26px 0 18px;padding:6px 18px;border:1px solid var(--line2);font-size:13px;color:var(--gold);letter-spacing:1px;background:#d4ad620a}
+.host .desc{font-size:17px;line-height:2;color:#e5dbc5}
+.host dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:28px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.host dt{font:600 11px var(--cap);letter-spacing:3px;color:#8a7550;padding-top:3px}
+.host dd{margin:0;color:#cfc4ad}
+.corp{margin-top:0;padding:26px 26px 22px;border:1px solid var(--line2);background:linear-gradient(160deg,#1a140b,#0c0a07);position:relative;text-align:left}
+.corp:before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--foil)}
+.corp-k{font:500 10.5px var(--cap);letter-spacing:4px;color:var(--turq)}
+.corp-name{font:600 24px var(--cap);letter-spacing:5px;color:var(--gold-l);margin:10px 0 2px}
+.corp-kr{font-size:13px;color:var(--gold);letter-spacing:1px}
+.corp-desc{font-size:14.5px;line-height:1.9;color:#d8cdb6;margin:16px 0 18px}
+.corp-biz{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.corp-biz b{display:block;font:600 11px var(--cap);letter-spacing:3px;color:#8a7550;margin-bottom:6px}
+.corp-biz span{display:block;font-size:13.5px;line-height:1.8;color:#cfc4ad}
+.corp-biz span:before{content:'◆';font-size:6px;color:var(--gold-d);margin-right:8px;vertical-align:2px}
+.corp-card{margin:22px auto 0;perspective:900px}
+.corp-card img{display:block;width:100%;border-radius:6px;box-shadow:0 18px 40px #000c,0 0 0 1px #d4ad6255;transform:rotateX(6deg) rotateZ(-1.2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.corp-card img:hover{transform:none;box-shadow:0 22px 50px #000d,0 0 30px #d4ad6233,0 0 0 1px #d4ad6299}
+.corp-motto{text-align:center;margin-top:18px}
+.corp-motto span{display:block;font:italic 500 22px var(--serif);letter-spacing:1px}
+.corp-motto small{font-size:12.5px;color:var(--mute);letter-spacing:2px}
+@media(max-width:560px){.corp-biz{grid-template-columns:1fr}.corp-name{font-size:20px;letter-spacing:3px}}
+
+/* ═══ 규칙 ═══ */
+details{border-bottom:1px solid var(--line);transition:background .3s}
+details:first-of-type{border-top:1px solid var(--gold-d)}
+details[open]{background:linear-gradient(90deg,#d4ad620c,transparent)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:22px;padding:26px 10px;color:var(--gold-l);font-size:17px;font-weight:600;letter-spacing:1px;transition:color .25s}
+summary::-webkit-details-marker{display:none}
+summary .no{font:700 28px/1 var(--deco);min-width:52px}
+summary:after{content:'';margin-left:auto;width:9px;height:9px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg);transition:transform .3s;flex:none}
+details[open] summary:after{transform:rotate(-135deg)}
+summary:hover{color:#fff}
+details>p{padding:0 10px 28px 84px;margin:0;color:#d8cdb6;font-size:15.5px}
+
+/* 문의 */
+.contact{margin-top:56px;padding:30px 24px;text-align:center}
+.contact .k{font:500 11px var(--cap);letter-spacing:5px;color:var(--turq);position:relative;z-index:3}
+.contact p{margin:12px 0 0;font-size:16px;line-height:1.9;color:#e2d8c2;position:relative;z-index:3}
+.contact b{color:var(--gold-l);font-weight:600}
+.xlink{display:inline-block;margin-top:18px;padding:9px 22px;border:1px solid var(--gold);color:var(--gold-l);font-size:14px;letter-spacing:1px;position:relative;z-index:3;transition:.25s}
+.xlink:hover{background:var(--foil);background-size:220% 100%;color:#1a1309}
+
+/* 계정 안내 */
+.acct{padding:34px 34px 30px}
+.acct>*{position:relative;z-index:3}
+.acct .k{font:500 11px var(--cap);letter-spacing:5px;color:var(--turq)}
+.acct h3{font:600 22px 'Noto Serif KR',serif;color:var(--gold-l);margin:8px 0 22px}
+.acct-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.acct dl{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1px solid var(--gold-d)}
+.acct dt,.acct dd{margin:0;padding:13px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.acct dt{color:#8a7550;font-size:13px;letter-spacing:1px;padding-left:2px}
+.acct dd{color:#e2d8c2}
+.acct code{font-family:inherit;color:var(--gold-l);background:#d4ad6214;border:1px solid var(--line2);padding:2px 10px}
+.xmock{padding:20px 22px;border:1px solid var(--line2);border-radius:14px;background:#0b0907}
+.xmock>small{font:600 9.5px var(--cap);letter-spacing:4px;color:#7a6643}
+.xm-top{display:flex;align-items:center;gap:12px;margin-top:10px}
+.xm-av{width:46px;height:46px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 35%,#f6dfa1,#a5803f 60%,#3a2a10)}
+.xm-top b{display:block;color:#f1ead8;font-size:15.5px}
+.xm-top span{font-size:13px;color:var(--mute)}
+.xmock p{margin:12px 0 0;font-size:14.5px;color:#ddd2bb}
+@media(max-width:700px){.acct{padding:28px 20px}.acct-grid{grid-template-columns:1fr}}
+
+/* ═══ 신청 ═══ */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.role{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:center;padding:0 0 28px;border:1px solid var(--line);background:linear-gradient(180deg,#14100a,#0b0907);transition:.35s;position:relative;overflow:hidden}
+.role .collar{margin-bottom:26px;opacity:.55;transition:opacity .35s}
+.role:hover{border-color:var(--line2);transform:translateY(-3px)}
+.role[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,#2a1f10,#0d0b08);box-shadow:0 0 0 1px var(--gold) inset,0 18px 50px #d4ad6222}
+.role[aria-pressed=true] .collar{opacity:1}
+.role .seat{font:700 50px/1 var(--deco)}
+.role .seat em{font:normal 500 26px var(--serif);color:var(--mute);margin-left:6px;vertical-align:4px}
+.role .left{margin-top:10px;font-size:12.5px;color:var(--mute);letter-spacing:1px}
+.role .left b{display:inline;margin:0 0 0 4px;letter-spacing:0;color:var(--turq);font-weight:600;font-size:14px}
+.role b{display:block;color:var(--gold-l);font-size:17px;margin:14px 0 8px;letter-spacing:2px}
+.role span.d{display:block;font-size:13.5px;line-height:1.8;color:#bfb49d;padding:0 16px;word-break:keep-all}
+.role span.d small{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:#8a7550}
+.staff{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0;max-width:760px}
+.staff span{font-size:13px;padding:5px 16px;border:1px solid var(--line2);border-radius:40px;color:#d8cdb6;transition:.25s}
+.staff span:hover{border-color:var(--gold);color:var(--gold-l);background:#d4ad6210}
+.formbox{margin-top:64px}
+.formhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 28px;border-bottom:1px solid var(--line2);position:relative;z-index:3}
+.formhead b{font:600 13px var(--cap);letter-spacing:5px;color:var(--gold)}
+textarea{display:block;width:100%;min-height:460px;background:transparent;color:#efe5cf;border:0;padding:24px 30px;font:400 14.5px/2 'Noto Serif KR',serif;resize:vertical;position:relative;z-index:3}
+textarea:focus{outline:none}
+.copy{padding:11px 26px;background:var(--foil);background-size:220% 100%;animation:sheen 6s linear infinite;color:#1a1309;font:700 12px var(--cap);letter-spacing:3px}
+#status{font-size:13px;color:var(--turq);margin-left:12px}
+
+footer{text-align:center;padding:0 20px 60px;color:#7a6643;font:500 12px var(--cap);letter-spacing:6px}
+footer .wsun{width:220px;margin:50px auto 14px;opacity:.85}
+
+@media(max-width:860px){
+  .roles{grid-template-columns:repeat(2,1fr)}
+  .index-grid .jump{flex-basis:calc((100% - 14px)/2)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3):before{display:none}
+  .pair,.fpane.on,.host.on{grid-template-columns:1fr}
+  .host.on{gap:30px}
+  .aside{position:static}
+  .portrait{max-width:300px;width:100%;margin:auto}
+  .hsel{gap:8px;margin-bottom:40px}
+  .hb{flex-direction:column;gap:8px;padding:14px 4px;text-align:center}
+  .hb small{display:none}
+  .hb b{font-size:13px}
+  .hb .th{width:52px;height:52px}
+  .row,.listhead{grid-template-columns:44px 1fr;row-gap:4px}
+  .row .dm,.row .sy{grid-column:2;text-align:left}
+  .listhead span:nth-child(n+3){display:none}
+  .pillar{display:none}
+}
+@media(max-width:560px){
+  .brand{font-size:12px;letter-spacing:4px;padding-top:10px}
+  nav{justify-content:flex-start}
+  .tab{min-width:58px}
+  .medal{width:40px;height:40px}.medal .hg{width:20px;height:20px}
+  .wrap{padding:56px 18px 80px}
+  .index-grid .jump{flex-basis:100%}
+  .roles{grid-template-columns:1fr 1fr;gap:10px}
+  .pair .frame{padding:32px 24px}
+  details>p{padding:0 10px 24px}
+  .lead{font-size:22px}
+  .cartouche{padding:6px 34px 6px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<header>
+  <div class="brand foil">THE LAND OF GODS</div>
+  <nav role="tablist" aria-label="페이지 메뉴">
+    <button class="tab" role="tab" data-tab="home"><span class="medal"><svg class="hg" viewBox="49 -728 704 704" aria-hidden="true"><path transform="scale(1,-1)" d="M401 24Q328 24 264.5 51.5Q201 79 152.5 127.5Q104 176 76.5 239.5Q49 303 49 376Q49 449 76.5 512.5Q104 576 152.5 624.5Q201 673 264.5 700.5Q328 728 401 728Q474 728 537.5 700.5Q601 673 649.5 624.5Q698 576 725.5 512.5Q753 449 753 376Q753 303 725.5 239.5Q698 176 649.5 127.5Q601 79 537.5 51.5Q474 24 401 24ZM401 43Q470 43 530.0 69.0Q590 95 635.5 140.5Q681 186 707.0 246.5Q733 307 733 376Q733 445 707.0 505.0Q681 565 635.5 611.0Q590 657 530.0 682.5Q470 708 401 708Q332 708 271.5 682.5Q211 657 165.5 611.0Q120 565 94.0 505.0Q68 445 68 376Q68 307 94.0 246.5Q120 186 165.5 140.5Q211 95 271.5 69.0Q332 43 401 43ZM401 302Q370 302 348.5 323.5Q327 345 327 376Q327 407 348.5 428.5Q370 450 401 450Q431 450 453.0 428.5Q475 407 475 376Q475 345 453.0 323.5Q431 302 401 302ZM401 322Q424 322 439.5 338.0Q455 354 455 376Q455 399 439.5 414.5Q424 430 401 430Q379 430 363.0 414.5Q347 399 347 376Q347 354 363.0 338.0Q379 322 401 322Z"/></svg></span><span class="lb">초청장</span></button>
+    <button class="tab" role="tab" data-tab="world"><span class="medal"><svg class="hg" viewBox="49 -836 1150 1150" aria-hidden="true"><path transform="scale(1,-1)" d="M64 429 49 440Q65 461 101.0 498.0Q137 535 189.0 576.5Q241 618 306.0 655.5Q371 693 446.0 717.0Q521 741 603 741Q662 741 720.0 726.5Q778 712 831.5 690.5Q885 669 929.0 646.0Q973 623 1003.0 604.5Q1033 586 1043 579Q1054 572 1075.0 558.5Q1096 545 1120.5 530.0Q1145 515 1166.5 502.0Q1188 489 1199 483L1189 466Q1178 472 1157.0 485.0Q1136 498 1111.0 513.0Q1086 528 1064.0 542.0Q1042 556 1030 564Q1020 571 991.5 589.0Q963 607 920.5 629.0Q878 651 826.0 672.0Q774 693 717.0 707.0Q660 721 603 721Q524 721 450.5 697.5Q377 674 314.0 638.0Q251 602 200.5 561.0Q150 520 115.0 484.5Q80 449 64 429ZM581 -219Q577 -173 565.5 -119.0Q554 -65 537.5 -13.0Q521 39 501.5 80.0Q482 121 460 141V170Q523 183 547 210Q562 227 567.0 252.0Q572 277 574 311Q533 315 479.0 324.0Q425 333 367.5 344.5Q310 356 258.5 367.0Q207 378 171.0 386.5Q135 395 125 398Q109 385 97.0 373.5Q85 362 80 357L66 371Q109 414 170.5 460.5Q232 507 304.0 547.5Q376 588 452.5 613.0Q529 638 603 638Q697 638 774.5 611.5Q852 585 916.5 546.0Q981 507 1035 470Q1079 440 1118.0 416.5Q1157 393 1191 386L1187 366Q1163 371 1138.5 383.5Q1114 396 1086 413Q1080 411 1046.5 401.5Q1013 392 963.5 379.0Q914 366 857.0 352.0Q800 338 745.5 327.5Q691 317 649 312L997 -151Q1010 -169 1029.5 -184.5Q1049 -200 1078 -200Q1112 -200 1138.0 -178.5Q1164 -157 1164 -120Q1164 -90 1144.5 -65.0Q1125 -40 1092 -40Q1061 -40 1044.0 -61.0Q1027 -82 1023 -102L1004 -99Q1007 -82 1017.5 -63.5Q1028 -45 1046.5 -32.5Q1065 -20 1092 -20Q1133 -20 1158.5 -51.0Q1184 -82 1184 -120Q1184 -166 1152.0 -192.5Q1120 -219 1078 -219Q1041 -219 1018.5 -201.0Q996 -183 980 -163L626 310H625V-219ZM602 331Q642 331 674.0 350.5Q706 370 725.5 402.0Q745 434 745 473Q745 513 725.5 545.0Q706 577 674.0 596.5Q642 616 602 616Q563 616 530.5 596.5Q498 577 478.5 545.0Q459 513 459 473Q459 434 478.5 402.0Q498 370 530.5 350.5Q563 331 602 331ZM690 337Q740 345 798.5 358.0Q857 371 912.0 385.5Q967 400 1008.0 411.5Q1049 423 1065 427L1024 454Q980 485 928.5 517.0Q877 549 817.0 574.5Q757 600 686 611Q721 590 742.5 553.5Q764 517 764 473Q764 430 743.5 394.5Q723 359 690 337ZM512 338Q480 360 460.0 395.5Q440 431 440 473Q440 516 460.0 551.5Q480 587 513 608Q438 593 368.0 559.0Q298 525 240.5 485.5Q183 446 144 414Q158 410 197.5 401.0Q237 392 291.0 380.0Q345 368 403.0 357.0Q461 346 512 338ZM599 -200H605V310H594Q592 271 587.0 244.5Q582 218 566 199Q554 186 533.5 175.0Q513 164 481 157V150Q502 130 521.0 90.0Q540 50 556.0 0.0Q572 -50 583.5 -102.5Q595 -155 599 -200Z"/></svg></span><span class="lb">세계관</span></button>
+    <button class="tab" role="tab" data-tab="palace"><span class="medal"><svg class="hg" viewBox="49 -992 1184 1184" aria-hidden="true"><path transform="scale(1,-1)" d="M49 -89V414Q49 431 54.5 454.0Q60 477 78.5 495.0Q97 513 134 513Q167 513 186.0 500.0Q205 487 216 467Q216 555 249.5 631.5Q283 708 341.5 766.0Q400 824 476.5 857.0Q553 890 641 890Q729 890 805.5 857.0Q882 824 940.5 766.0Q999 708 1032.5 631.5Q1066 555 1066 468Q1077 488 1096.5 500.5Q1116 513 1148 513Q1186 513 1204.0 495.0Q1222 477 1227.5 454.0Q1233 431 1233 414V-89ZM641 59Q740 59 820.5 99.0Q901 139 957.0 209.0Q1013 279 1035 368Q1047 415 1047 465Q1047 549 1015.5 622.5Q984 696 928.0 752.0Q872 808 798.5 839.5Q725 871 641 871Q557 871 483.5 839.5Q410 808 354.0 752.0Q298 696 266.5 622.5Q235 549 235 465Q235 406 252 350Q278 266 333.5 200.0Q389 134 467.5 96.5Q546 59 641 59ZM68 -69H1214V414Q1214 428 1210.0 447.0Q1206 466 1192.0 480.0Q1178 494 1148 494Q1118 494 1101.5 477.0Q1085 460 1076.5 433.5Q1068 407 1060 378Q1033 276 974.0 200.0Q915 124 830.0 82.0Q745 40 641 40Q537 40 452.0 82.0Q367 124 308.5 200.0Q250 276 223 378Q216 407 206.5 433.5Q197 460 180.5 477.0Q164 494 134 494Q104 494 90.0 480.0Q76 466 72.0 447.0Q68 428 68 414Z"/></svg></span><span class="lb">아케트</span></button>
+    <button class="tab" role="tab" data-tab="schedule"><span class="medal"><svg class="hg" viewBox="49 -1039 1081 1081" aria-hidden="true"><path transform="scale(1,-1)" d="M1074 166 1027 177Q1037 198 1049.5 232.5Q1062 267 1071.5 304.0Q1081 341 1081 368Q1081 417 1054.0 444.5Q1027 472 984.0 484.5Q941 497 892.5 500.0Q844 503 801 503Q794 469 763.5 443.5Q733 418 692 401H691L432 349Q358 334 290.0 308.0Q222 282 175 232Q170 227 165.5 222.0Q161 217 156 213L130 229Q134 246 157.5 279.5Q181 313 218 349H213Q189 349 160.0 347.0Q131 345 108.0 343.5Q85 342 78 341L69 368L207 453Q161 464 118.0 481.5Q75 499 49 522Q75 545 118.0 562.5Q161 580 207 591L69 676L78 703Q85 703 108.0 701.0Q131 699 160.0 697.0Q189 695 213 695H218Q181 731 157.5 764.5Q134 798 130 815L156 831Q161 827 165.5 822.0Q170 817 175 812Q222 763 290.0 736.5Q358 710 432 695L691 642L692 643Q730 628 759.0 605.0Q788 582 798 551H829Q943 551 1008.5 526.5Q1074 502 1102.0 461.0Q1130 420 1130 368Q1130 339 1120.5 302.0Q1111 265 1098.0 228.5Q1085 192 1074 166ZM632 556Q637 575 648.0 591.5Q659 608 675 625L428 675Q378 686 325.5 703.0Q273 720 228.0 746.0Q183 772 155 808L152 806Q161 785 190.5 750.0Q220 715 261.5 680.5Q303 646 347 624Q400 598 471.0 584.0Q542 570 632 556ZM234 598Q260 603 283.0 607.0Q306 611 325 613Q303 625 280.5 641.5Q258 658 238 676Q233 675 226.5 675.0Q220 675 213 675Q189 675 163.0 677.5Q137 680 116.5 683.0Q96 686 89 686L93 684ZM1063 188Q1073 213 1084.0 244.5Q1095 276 1103.0 309.0Q1111 342 1111 368Q1111 416 1085.0 453.5Q1059 491 997.5 512.0Q936 533 829 533Q822 533 813.0 533.0Q804 533 783 532Q779 562 755.0 584.0Q731 606 696 620Q673 595 660.0 573.0Q647 551 647 522Q647 494 660.0 471.5Q673 449 696 424Q734 440 758.5 464.5Q783 489 783 521Q836 521 891.5 517.0Q947 513 994.5 498.5Q1042 484 1071.5 453.0Q1101 422 1101 368Q1101 344 1093.0 310.0Q1085 276 1073.5 243.5Q1062 211 1052 190ZM360 447Q413 469 479.5 481.5Q546 494 628 507Q627 511 627.0 514.5Q627 518 627 522Q627 526 627.0 529.5Q627 533 628 537Q546 550 479.5 562.5Q413 575 360 597V596Q343 596 307.0 591.5Q271 587 228.0 578.0Q185 569 145.0 555.0Q105 541 79 522Q105 503 145.0 489.0Q185 475 228.0 466.0Q271 457 307.0 452.5Q343 448 360 448ZM155 236Q183 272 228.0 298.0Q273 324 325.5 341.5Q378 359 428 369L675 418Q659 436 648.0 452.5Q637 469 632 487Q542 473 471.0 459.5Q400 446 347 420Q303 399 261.5 364.0Q220 329 190.5 294.5Q161 260 152 238ZM87 361 92 362Q109 364 145.5 366.5Q182 369 213 369Q220 369 226.5 369.0Q233 369 238 368Q281 406 325 431Q306 433 283.0 436.5Q260 440 234 446Z"/></svg></span><span class="lb">일정</span></button>
+    <button class="tab" role="tab" data-tab="gods"><span class="medal"><svg class="hg" viewBox="-272 -916 1130 1130" aria-hidden="true"><path transform="scale(1,-1)" d="M460 -214V604Q417 621 353.5 635.5Q290 650 216 650Q165 650 122.0 644.5Q79 639 49 633V884Q79 877 122.0 872.0Q165 867 216 867Q293 867 358.5 883.0Q424 899 467 916H538V-214ZM480 -194H519V896H480ZM460 625V892Q417 876 353.5 862.0Q290 848 216 848Q169 848 131.5 852.0Q94 856 68 860V657Q94 662 131.0 665.5Q168 669 216 669Q290 669 353.5 655.0Q417 641 460 625Z"/></svg></span><span class="lb">신격</span></button>
+    <button class="tab" role="tab" data-tab="hosts"><span class="medal"><svg class="hg" viewBox="-239 -1005 1035 1035" aria-hidden="true"><path transform="scale(1,-1)" d="M212 -30 258 404Q208 403 151.5 394.0Q95 385 49 377V488Q72 484 105.0 478.0Q138 472 173.5 467.5Q209 463 240 461Q230 478 211.0 510.0Q192 542 170.0 583.0Q148 624 128.0 668.5Q108 713 95.5 755.5Q83 798 83 833Q83 896 111.0 934.0Q139 972 184.0 988.5Q229 1005 279 1005Q329 1005 373.5 988.5Q418 972 446.5 934.0Q475 896 475 833Q475 798 462.0 755.5Q449 713 429.5 668.5Q410 624 388.0 583.0Q366 542 347.0 510.0Q328 478 317 461Q349 463 384.5 467.5Q420 472 453.0 478.0Q486 484 508 488V376Q461 385 405.0 394.0Q349 403 299 404L345 -30ZM264 460H292Q278 486 258.0 522.5Q238 559 216.5 601.0Q195 643 176.0 685.5Q157 728 145.0 766.5Q133 805 133 833Q133 880 156.5 906.5Q180 933 214.0 944.0Q248 955 279 955Q310 955 343.5 944.0Q377 933 401.0 906.5Q425 880 425 833Q425 803 411.5 761.5Q398 720 377.0 674.5Q356 629 333.0 585.0Q310 541 290 505L305 479Q316 498 334.5 529.5Q353 561 374.0 600.5Q395 640 413.5 682.0Q432 724 443.5 763.0Q455 802 455 833Q455 889 430.0 922.0Q405 955 364.5 970.0Q324 985 279 985Q234 985 194.0 970.0Q154 955 128.5 922.0Q103 889 103 833Q103 797 119.0 749.5Q135 702 158.5 652.5Q182 603 205.5 560.0Q229 517 246.0 489.5Q263 462 264 460ZM279 525Q299 562 321.0 605.0Q343 648 362.0 691.0Q381 734 393.0 771.0Q405 808 405 833Q405 873 384.5 895.0Q364 917 335.0 926.5Q306 936 279 936Q252 936 222.5 926.5Q193 917 172.5 895.0Q152 873 152 833Q152 808 164.0 771.0Q176 734 195.0 691.0Q214 648 236.5 605.0Q259 562 279 525ZM68 400Q90 404 124.5 409.5Q159 415 199.5 419.5Q240 424 278 424Q316 424 356.5 419.5Q397 415 432.0 409.5Q467 404 488 400V464Q472 461 437.0 455.5Q402 450 359.5 445.0Q317 440 278 440Q251 440 212.5 444.0Q174 448 135.5 453.5Q97 459 68 464ZM235 -11H323Q310 90 301.0 195.0Q292 300 279 404Z"/></svg></span><span class="lb">운영진</span></button>
+    <button class="tab" role="tab" data-tab="rules"><span class="medal"><svg class="hg" viewBox="-427 -1013 1300 1300" aria-hidden="true"><path transform="scale(1,-1)" d="M49 -287V794Q49 834 54.5 873.0Q60 912 76.5 943.5Q93 975 125.0 994.0Q157 1013 209 1013Q277 1013 312.0 980.0Q347 947 347 888Q347 852 327.5 828.0Q308 804 284.5 790.5Q261 777 247 771Q251 754 262.0 705.5Q273 657 289.0 587.5Q305 518 323.5 437.5Q342 357 361.0 275.0Q380 193 397 119Q306 97 228.5 51.5Q151 6 107 -53V-287ZM68 -267H88V-46Q134 17 209.5 64.5Q285 112 375 134Q371 152 359.5 200.5Q348 249 332.0 318.0Q316 387 297.5 467.0Q279 547 260.5 629.5Q242 712 225 785Q228 786 244.0 792.5Q260 799 279.5 812.0Q299 825 313.0 844.0Q327 863 327 888Q327 935 297.5 964.0Q268 993 209 993Q163 993 135.0 976.0Q107 959 92.5 930.5Q78 902 73.0 866.5Q68 831 68 794Z"/></svg></span><span class="lb">규칙</span></button>
+    <button class="tab" role="tab" data-tab="apply"><span class="medal"><svg class="hg" viewBox="-64 -1001 1001 1001" aria-hidden="true"><path transform="scale(1,-1)" d="M49 0V497H146V869Q146 875 153.0 896.0Q160 917 178.0 941.5Q196 966 230.5 983.5Q265 1001 320 1001Q375 1001 409.0 983.5Q443 966 461.5 942.0Q480 918 487.0 897.0Q494 876 494 869V534Q499 541 507 551Q541 591 585.0 621.0Q629 651 668 651H670V728Q667 728 664.0 728.5Q661 729 657 730Q635 737 624.5 751.5Q614 766 603 786Q594 803 591.5 820.5Q589 838 583 855Q579 868 567.0 875.5Q555 883 540 884L537 905Q542 913 556.5 924.0Q571 935 594 935Q613 935 628 926Q636 945 649.0 965.5Q662 986 680 1000Q699 986 712.0 965.5Q725 945 732 926Q747 935 767 935Q790 935 804.5 924.0Q819 913 824 905L820 884Q806 883 794.0 875.5Q782 868 777 855Q771 838 768.5 820.5Q766 803 758 786Q748 767 736.5 752.0Q725 737 703 730Q699 729 696.0 729.0Q693 729 690 728V648Q710 644 719.0 633.0Q728 622 731.0 610.5Q734 599 734 592Q734 576 722.0 560.0Q710 544 690 529V5H670V515Q669 515 667 513Q643 498 616.0 485.0Q589 472 566 462Q544 452 526.0 442.0Q508 432 494 423V413H532Q534 410 535.5 405.0Q537 400 537 394Q537 380 523 361Q538 351 547.0 334.5Q556 318 556 292Q556 270 543.5 248.5Q531 227 510.0 213.0Q489 199 463 199Q438 199 417.0 213.0Q396 227 383.5 248.5Q371 270 371 292Q371 318 380.0 334.5Q389 351 404 361Q397 370 394.0 379.0Q391 388 391 394Q391 400 393.0 405.0Q395 410 396 413H434V851Q434 856 430.0 870.5Q426 885 414.5 901.0Q403 917 380.5 928.5Q358 940 320 940Q282 940 259.5 928.5Q237 917 225.5 901.0Q214 885 210.0 870.5Q206 856 206 851V497H331V0ZM453 463Q458 473 463.0 483.5Q468 494 475 504V869Q475 874 469.5 892.0Q464 910 448.0 930.5Q432 951 401.0 966.0Q370 981 320 981Q270 981 239.0 966.0Q208 951 192.0 930.5Q176 910 170.5 892.0Q165 874 165 869V497H187V851Q187 857 191.0 874.5Q195 892 207.5 912.0Q220 932 247.0 946.0Q274 960 320 960Q366 960 392.5 946.0Q419 932 432.0 912.0Q445 892 449.0 874.5Q453 857 453 851ZM680 870Q686 881 694.0 892.0Q702 903 714 915Q710 930 700.5 946.5Q691 963 680 974Q656 948 646 915Q669 892 680 870ZM680 745Q704 745 718.0 762.0Q732 779 741 795Q750 813 752.0 830.0Q754 847 759 864Q764 879 776.5 888.0Q789 897 802 901Q798 904 791.0 910.0Q784 916 770 916Q743 916 724.5 897.5Q706 879 695.0 857.0Q684 835 680 824Q677 835 666.0 857.0Q655 879 636.5 897.5Q618 916 591 916Q577 916 569.5 910.0Q562 904 558 901Q572 897 584.5 888.0Q597 879 601 864Q606 847 608.0 830.0Q610 813 620 795Q628 779 642.0 762.0Q656 745 680 745ZM494 446Q507 454 522.0 462.0Q537 470 556 479Q582 490 606.0 502.0Q630 514 652 527Q661 531 670 538V631H668Q644 631 617.5 617.0Q591 603 566.0 581.5Q541 560 521 537Q506 519 494 498ZM690 553Q714 574 714 592Q714 603 709.0 613.5Q704 624 690 628ZM68 20H312V478H68ZM454 417 475 433V462Q468 449 462.5 437.0Q457 425 454 417ZM190 275Q162 275 142.5 294.5Q123 314 123 342Q123 370 142.5 389.5Q162 409 190 409Q218 409 237.5 389.5Q257 370 257 342Q257 314 237.5 294.5Q218 275 190 275ZM421 370Q441 376 464 376Q475 376 485.5 375.0Q496 374 506 370Q517 381 517 393H411Q411 387 414.0 381.0Q417 375 421 370ZM190 294Q210 294 224.0 308.5Q238 323 238 342Q238 362 224.0 376.0Q210 390 190 390Q171 390 157.0 376.0Q143 362 143 342Q143 323 157.0 308.5Q171 294 190 294ZM463 218Q484 218 500.5 229.5Q517 241 527.0 258.5Q537 276 537 292Q537 327 515.5 342.0Q494 357 463 357Q433 357 411.5 342.0Q390 327 390 292Q390 276 400.0 258.5Q410 241 426.5 229.5Q443 218 463 218ZM190 88Q162 88 142.5 107.5Q123 127 123 155Q123 183 142.5 203.0Q162 223 190 223Q218 223 237.5 203.0Q257 183 257 155Q257 127 237.5 107.5Q218 88 190 88Z"/></svg></span><span class="lb">신청</span></button>
+  </nav>
+  <div class="collar" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ═══════════ 초청장 ═══════════ -->
+<section class="panel" id="home" role="tabpanel">
+  <div class="hero" data-img="hero">
+    <div class="pillar l" aria-hidden="true"><div></div></div>
+    <div class="pillar r" aria-hidden="true"><div></div></div>
+    <div class="disk"><i class="rays"></i><i class="r2"></i><i class="r1"></i><i class="core"></i></div>
+    <div class="horizon"></div>
+    <div class="wsun" data-wsun></div>
+    <div class="eyebrow" style="margin-top:26px">An invitation beyond mortality</div>
+    <h1 class="foil">THE LAND<br>OF GODS</h1>
+    <div class="welcome">신들의 땅에 오신 것을 환영합니다.</div>
+    <div class="meta" style="margin-top:14px;letter-spacing:5px">LE CERCLE SOLAIRE · BY INVITATION ONLY</div>
+    <div class="meta">EGYPT · JANUARY 2027 · FOURTEEN DAYS</div>
+    <div><button class="cta" data-go="world">초청장 열기</button></div>
+  </div>
+  <div class="collar" aria-hidden="true"></div>
+  <div class="index">
+    <div class="index-grid">
+      <button class="jump rv" data-go="world"><span class="glyph">𓂀</span><span><b>세계관</b><small>THE WORLD</small></span><span class="arr">→</span></button>
+      <button class="jump rv" data-go="palace"><span class="glyph">𓈌</span><span><b>아케트</b><small>THE RESIDENCE</small></span><span class="arr">→</span></button>
+      <button class="jump rv" data-go="schedule"><span class="glyph">𓆸</span><span><b>일정</b><small>THE FOURTEEN DAYS</small></span><span class="arr">→</span></button>
+      <button class="jump rv" data-go="gods"><span class="glyph">𓊹</span><span><b>신격</b><small>THE PANTHEON</small></span><span class="arr">→</span></button>
+      <button class="jump rv" data-go="hosts"><span class="glyph">𓋹</span><span><b>운영진</b><small>THE HOSTS</small></span><span class="arr">→</span></button>
+      <button class="jump rv" data-go="rules"><span class="glyph">𓆄</span><span><b>규칙</b><small>THE COVENANT</small></span><span class="arr">→</span></button>
+      <button class="jump rv" data-go="apply"><span class="glyph">𓏞</span><span><b>신청</b><small>YOUR INVITATION</small></span><span class="arr">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 세계관 ═══════════ -->
+<section class="panel" id="world" role="tabpanel"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Chapter I · The World</div>
+    <h2 class="foil">신들의 대만찬<small>Le Cercle Solaire · 르 세르클 솔레르</small></h2>
+    <div class="orn"><i></i><span class="glyph">𓂀</span><i></i></div>
+  </div>
+
+  <div class="frame rv" style="padding:12px;margin-bottom:64px"><div class="ph wide" data-img="world"><span class="glyph">𓂀</span><span class="lbl">IMAGE · 21:9</span></div></div>
+
+  <p class="lead foil rv">신들은 사라지지 않았다.</p>
+  <p class="lead-kr rv">세계 각지에서 인간의 이름과 직업을 지닌 채 살아가는 그들은 매년 한 차례, 최고신 라의 초청을 받아 이집트의 사유 궁전에 모인다. 인간 사회에는 국제적인 최상류층의 비공개 사교모임으로 알려진 이 행사는 실상 신들의 정기 회합이다. 초대장 없이는 존재조차 알 수 없는 이 모임을, 상류 사회는 <b style="color:var(--gold-l);font-weight:600">르 세르클 솔레르</b>라 부른다.</p>
+  <p class="lead-kr rv">14일 동안 모든 참가자는 궁전에 체류한다. 낮에는 휴식과 사교, 원격 업무를, 밤에는 만찬과 교류를 즐긴다. 인간 초청객과 사용인은 신과 반신의 정체를 알지 못한다. 신화의 혈연·혼인·기존 관계는 적용하지 않는다.</p>
+
+  <div class="block rv">
+    <div class="collar" aria-hidden="true"></div>
+    <div class="stats">
+      <div class="stat"><div class="num foil">34</div><b>신</b><small>운영진 4명 포함</small></div>
+      <div class="stat"><div class="num foil">05</div><b>인간</b><small>초청객 3 / 사용인 2</small></div>
+      <div class="stat"><div class="num foil">01</div><b>반신</b><small>불길한 혈통</small></div>
+      <div class="stat"><div class="num foil">14</div><b>체류 일수</b><small>현실 시간 연동</small></div>
+    </div>
+    <div class="collar" aria-hidden="true" style="transform:scaleY(-1)"></div>
+  </div>
+
+  <div class="pair block">
+    <div class="frame rv">
+      <div class="k">THE LAW OF THE SUN</div>
+      <h3>태양의 법</h3>
+      <p>라는 신과 인간의 과도한 친밀함을 경계한다. 은밀한 연애는 묵인되기도 하지만 공개적인 관계나 의심스러운 접근은 질책과 감찰의 대상이다. 신과 인간 사이의 자손 탄생은 가장 중대한 금기다.</p>
+      <span class="fine">단, 이는 세계관 속 규율이며 위반 서사는 운영상 허용된다.</span>
+    </div>
+    <div class="frame omen rv">
+      <div class="k">THE ILL-OMENED BLOOD</div>
+      <h3>불길한 혈통</h3>
+      <p>단 한 명의 반신은 신들의 경계를 무너뜨린 존재로 여겨진다. 차별과 멸시, 감찰을 받을 수 있으나 모든 신이 반신을 혐오해야 하는 것은 아니다.</p>
+      <span class="fine">실제로 재앙을 부르는지는 확정되지 않았다.</span>
+    </div>
+  </div>
+
+  <div class="frame codex block rv">
+    <div class="codex-top">
+      <div class="k">THE DIVINE CODEX</div>
+      <div class="codex-title"><span class="foil">신계 율법</span></div>
+      <div class="codex-sub">— 신혈의 금기 —</div>
+      <p class="codex-pre">신과 인간 사이에서 자손을 탄생시키는 행위는<br>신계의 질서를 훼손하는 중대한 범죄로 간주한다.</p>
+    </div>
+    <div class="collar" aria-hidden="true"></div>
+    <div class="articles">
+      <div class="art">
+        <div class="art-no"><span class="foil">제1조</span><small>형벌</small></div>
+        <ul>
+          <li>해당 신의 신격 및 신계 내 지위를 박탈한다.</li>
+          <li><b>500년</b>간 신계 출입을 금지하고 인간계로 추방한다.</li>
+          <li>불로불사의 특성은 유지되나, 기존에 지녔던 권능은 현저히 약화된다.</li>
+        </ul>
+      </div>
+      <div class="art">
+        <div class="art-no"><span class="foil">제2조</span><small>조기 복권</small></div>
+        <ul>
+          <li>해당 신이 관계를 맺었던 인간과 그 사이에서 태어난 혼혈 자손을 <b>모두 직접 살해한 경우</b>, 조기 복권을 신청할 수 있다.</li>
+          <li>두 존재의 사망 및 직접 살해하였다는 사실을 최고신 라에게 증명해야 한다.</li>
+          <li>라의 승인에 따라 남은 형기가 면제되며 신격과 권능, 신계 출입 자격이 복구된다.</li>
+        </ul>
+      </div>
+      <div class="art">
+        <div class="art-no"><span class="foil">제3조</span><small>조기 복권 자격의 상실</small></div>
+        <ul>
+          <li>상대 인간 또는 혼혈 자손이 <b>자연사하거나 타인에 의해 사망한 경우</b>, 조기 복권 자격을 상실한다.</li>
+          <li>이 경우 500년의 형기를 모두 채워야 복권할 수 있다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="codex-note">
+      <div class="k" style="color:#c9a157">COMMENTARY · 해설</div>
+      <p class="q foil">500년의 추방은 형벌이지만,<br>조기 복권은 충성심을 증명하기 위한 시험이다.</p>
+      <p>이 율법의 잔인함은 사랑하는 이를 죽이라는 강요에만 있지 않다. 인간의 수명은 신에게 찰나에 불과하다. 사랑하는 인간이 늙어 죽을 때까지 곁에 머문다면, 그 신은 스스로 조기 복권의 기회를 내려놓는 셈이다. 반대로 신격을 되찾으려면 아직 살아 있는 연인과 자신의 자식을 제 손으로 죽여야 한다.</p>
+      <p class="fine2"><span class="glyph">𓂀</span> 반신의 신족 부모가 아직 추방 상태라면, 그 부모는 적어도 지금까지는 자신의 아이를 죽이지 않았다는 뜻이다. 그것이 사랑 때문인지, 죄책감 때문인지, 다른 목적 때문인지는 반신 신청자가 자유롭게 설정한다.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═══════════ 아케트 ═══════════ -->
+<section class="panel" id="palace" role="tabpanel"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Chapter II · The Residence</div>
+    <h2 class="foil" style="font-family:var(--deco);font-weight:700;letter-spacing:10px">AKHET<small>아케트 · 태양이 떠오르는 지평선</small></h2>
+    <div class="orn"><i></i><span class="glyph">𓈌</span><i></i></div>
+  </div>
+
+  <div class="frame rv" style="padding:12px;margin-bottom:64px"><div class="ph wide" data-img="palace"><span class="glyph">𓈌</span><span class="lbl">IMAGE · 21:9</span></div></div>
+
+  <p class="lead-kr rv">나일강을 바라보는 폐쇄형 사유지. 현대식 설비와 이집트 부흥 양식이 공존하는 궁전으로, 중앙 본관과 동·서익, 정원 및 지하 시설로 이루어진다.</p>
+  <p class="center muted rv" style="font-size:13px">아래 구조는 교류용 창작 설정이며 도식은 축척 없는 배치 안내다.</p>
+
+  <div class="block">
+    <div class="floors" role="tablist" aria-label="층 선택" id="floorTabs"></div>
+    <div id="floorPanes"></div>
+  </div>
+
+  <div class="collar" aria-hidden="true" style="margin-top:64px"></div>
+  <div class="note">공용 공간은 자유 이용. 타인의 객실 및 제한 구역은 허락 필요. 시설 파괴나 궁전 전체에 영향을 주는 사건은 사전 협의.</div>
+</div></section>
+
+<!-- ═══════════ 일정 ═══════════ -->
+<section class="panel" id="schedule" role="tabpanel"><div class="wrap" style="max-width:1000px">
+  <div class="head">
+    <div class="eyebrow">Programme · The Fourteen Days</div>
+    <h2 class="foil">14일의 일정<small>Le Cercle Solaire · Programme</small></h2>
+    <div class="orn"><i></i><span class="glyph">𓆸</span><i></i></div>
+  </div>
+  <p class="lead-kr rv">일정은 현실 시간과 함께 흐른다. 공식 행사가 없는 날에는 궁전의 공용 공간이 모두 개방되며,<br>자유롭게 교류할 수 있다. 행사별 세부 사항은 당일 공지된다.</p>
+  <div class="sched-date rv"><span><b>PRELUDE</b>2026년 12월 · 사전 활동</span><span><b>OPENING</b>2027년 1월 · 아케트 개장</span></div>
+  <div class="legend rv"><span class="lg event">공식 행사</span><span class="lg free">자유 교류</span><span class="lg gods">신 전용</span></div>
+  <div class="days">
+    <div class="day pre rv"><div class="dn"><small>DEC</small><span class="foil">2026</span></div>
+      <div class="dt"><div class="dk"><em>PRELUDE</em>사전 활동</div><h4>연회 준비<span>Before the Gates Open</span></h4><p>개장 전 한 달, 대만찬을 준비하는 기간. 초대장을 받은 손님은 인간계의 일상 속에서 떠날 채비를 하고, 아케트에서는 손님 맞을 준비가 시작된다. 사전 참가자(정원 15명)는 이 기간부터 활동한다.</p></div>
+      <div class="dl">인간계 · 아케트</div></div>
+    <div class="day event rv"><div class="dn"><small>DAY</small><span class="foil">I</span></div>
+      <div class="dt"><div class="dk"><em>EVENT</em>공식 행사</div><h4>도착의 밤<span>The Arrival</span></h4><p>2027년 1월, 아케트 개장. 초청객 도착과 객실 배정. 해가 지면 라의 개회 인사와 함께 첫 공식 만찬이 열린다.</p></div>
+      <div class="dl">정찬실</div></div>
+    <div class="day free rv"><div class="dn"><small>DAY</small><span class="foil">II</span></div>
+      <div class="dt"><div class="dk"><em>FREE</em>자유 교류</div><h4>나일의 오후<span>Nile Afternoon</span></h4><p>공식 일정 없음. 정원과 강변 산책로가 하루 종일 개방된다.</p></div>
+      <div class="dl">정원 · 강변 산책로</div></div>
+    <div class="day free rv"><div class="dn"><small>DAY</small><span class="foil">III</span></div>
+      <div class="dt"><div class="dk"><em>FREE</em>자유 교류</div><h4>연꽃 살롱<span>Le Salon du Lotus</span></h4><p>공식 일정 없음. 오후마다 응접실에 차와 다과가 준비된다.</p></div>
+      <div class="dl">응접실 · 도서관</div></div>
+    <div class="day event rv"><div class="dn"><small>DAY</small><span class="foil">IV</span></div>
+      <div class="dt"><div class="dk"><em>EVENT</em>공식 행사</div><h4>가면무도회<span>Le Bal Masqué</span></h4><p>가면 착용 필수. 얼굴을 가린 밤에는 누구와 춤을 추었는지 아무도 장담할 수 없다.</p></div>
+      <div class="dl">대연회장</div></div>
+    <div class="day event rv"><div class="dn"><small>DAY</small><span class="foil">V</span></div>
+      <div class="dt"><div class="dk"><em>EVENT</em>공식 행사</div><h4>한낮의 풀파티<span>Le Bain de Soleil</span></h4><p>태양이 가장 뜨거운 오후, 야외 수영장에서 열리는 파티. 샴페인과 음악, 그리고 드레스 코드는 수영복이다.</p></div>
+      <div class="dl">외부 정원 · 수영장</div></div>
+    <div class="day free rv"><div class="dn"><small>DAY</small><span class="foil">VI</span></div>
+      <div class="dt"><div class="dk"><em>FREE</em>자유 교류</div><h4>카드룸의 밤<span>Salon de Jeu</span></h4><p>공식 일정 없음. 밤이 되면 라운지에 카드 테이블이 놓인다.</p></div>
+      <div class="dl">라운지 · 바</div></div>
+    <div class="day event rv"><div class="dn"><small>DAY</small><span class="foil">VII</span></div>
+      <div class="dt"><div class="dk"><em>EVENT</em>공식 행사</div><h4>정오의 만찬<span>The Zenith Dinner</span></h4><p>일정의 한가운데. 태양이 가장 높이 뜨는 날, 라가 주최하는 정식 만찬.</p></div>
+      <div class="dl">정찬실</div></div>
+    <div class="day free rv"><div class="dn"><small>DAY</small><span class="foil">VIII</span></div>
+      <div class="dt"><div class="dk"><em>FREE</em>자유 교류</div><h4>셀러 아워<span>Cellar Hours</span></h4><p>공식 일정 없음. 저녁 시간 동안 와인 저장고가 손님에게 개방된다.</p></div>
+      <div class="dl">지하 와인 저장고</div></div>
+    <div class="day free rv"><div class="dn"><small>DAY</small><span class="foil">IX</span></div>
+      <div class="dt"><div class="dk"><em>FREE</em>자유 교류</div><h4>음악의 저녁<span>Soirée Musicale</span></h4><p>공식 일정 없음. 음악실의 피아노와 무대가 자유롭게 열린다.</p></div>
+      <div class="dl">음악실</div></div>
+    <div class="day event rv"><div class="dn"><small>DAY</small><span class="foil">X</span></div>
+      <div class="dt"><div class="dk"><em>EVENT</em>공식 행사</div><h4>별빛 연회<span>Nuit des Étoiles</span></h4><p>정원과 강변에서 열리는 야외 파티. 나일강 위로 불꽃이 오른다.</p></div>
+      <div class="dl">외부 정원 · 전망 정자</div></div>
+    <div class="day free rv"><div class="dn"><small>DAY</small><span class="foil">XI</span></div>
+      <div class="dt"><div class="dk"><em>FREE</em>자유 교류</div><h4>정원의 하루<span>Garden Hours</span></h4><p>공식 일정 없음. 온실과 장미 정원에서 한가로운 하루.</p></div>
+      <div class="dl">온실 · 장미 정원</div></div>
+    <div class="day gods rv"><div class="dn"><small>DAY</small><span class="foil">XII</span></div>
+      <div class="dt"><div class="dk"><em>GODS ONLY</em>신 전용</div><h4>닫힌 회합<span>The Closed Council</span></h4><p>신들만의 정기 회의. 인간 초청객과 사용인에게는 알려지지 않는다.</p></div>
+      <div class="dl">3층 회의실</div></div>
+    <div class="day free rv"><div class="dn"><small>DAY</small><span class="foil">XIII</span></div>
+      <div class="dt"><div class="dk"><em>FREE</em>자유 교류</div><h4>마지막 오후<span>Last Light</span></h4><p>공식 일정 없음. 떠나기 전 마지막 자유 교류의 날.</p></div>
+      <div class="dl">궁전 전역</div></div>
+    <div class="day event rv"><div class="dn"><small>DAY</small><span class="foil">XIV</span></div>
+      <div class="dt"><div class="dk"><em>EVENT</em>공식 행사</div><h4>고별 무도회<span>The Farewell Ball</span></h4><p>자정, 마지막 춤과 함께 르 세르클 솔레르의 막이 내린다.</p></div>
+      <div class="dl">대연회장</div></div>
+  </div>
+</div></section>
+
+<!-- ═══════════ 신격 ═══════════ -->
+<section class="panel" id="gods" role="tabpanel"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Chapter III · The Pantheon</div>
+    <h2 class="foil">서른네 신격</h2>
+    <div class="orn"><i></i><span class="glyph">𓊹</span><i></i></div>
+  </div>
+  <p class="lead-kr rv">신명과 관장 영역은 고정, 성별·외형·성격·직업·국적은 자유.<br>대표 상징은 최소한으로 반영한다.<br>정신계 권능은 가능하나, 타 캐릭터의 자유를 침해하는 능력은 불허한다.</p>
+
+  <div class="frame reserved block rv">
+    <span class="k">RESERVED · 운영진 4</span>
+    <b>라 · 아누비스 · 바스테트 · 아포피스</b>
+    <button data-go="hosts">운영진 보기 →</button>
+  </div>
+
+  <div class="frame reserved rv" style="margin-top:16px">
+    <span class="k">PRE-CLOSED · 사전 마감 6</span>
+    <b>세트 · 이시스 · 호루스 · 케크 · 누트 · 세샤트</b>
+  </div>
+
+  <div class="listtitle"><span class="eyebrow">Open Seats · 모집 신격 24</span><div class="muted" style="font-size:12.5px;margin-top:6px">총 30신격 중 6신격 사전 마감</div></div>
+  <div class="listhead"><span>No.</span><span>신명</span><span>관장 영역</span><span>상징</span></div>
+  <div class="collar" aria-hidden="true"></div>
+  <div class="list" id="godList"></div>
+</div></section>
+
+<!-- ═══════════ 운영진 ═══════════ -->
+<section class="panel" id="hosts" role="tabpanel"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Chapter IV · The Hosts</div>
+    <h2 class="foil">주최자 측</h2>
+    <div class="orn"><i></i><span class="glyph">𓋹</span><i></i></div>
+  </div>
+  <div id="hostList" class="block"></div>
+  <div class="frame contact" style="margin-top:90px">
+    <div class="k">NOTICE · 안내</div>
+    <p>운영진 캐릭터 역시 자유로운 교류에 참여합니다.<br>캐릭터의 역할은 <b>실제 운영진의 담당 파트와 무관</b>합니다.<br><span style="color:var(--mute);font-size:14px">건의사항이 생기면 <b>공식 계정</b>으로 연락해 주세요.</span></p>
+    <a class="xlink" href="https://x.com/land_ofgods" target="_blank" rel="noopener">공식 계정 · @land_ofgods</a>
+  </div>
+</div></section>
+
+<!-- ═══════════ 규칙 ═══════════ -->
+<section class="panel" id="rules" role="tabpanel"><div class="wrap" style="max-width:920px">
+  <div class="head">
+    <div class="eyebrow">Chapter V · The Covenant</div>
+    <h2 class="foil">운영 규칙</h2>
+    <div class="orn"><i></i><span class="glyph">𓆄</span><i></i></div>
+  </div>
+
+  <details class="rv"><summary><span class="no foil">I</span>신청 및 활동</summary><p>2008년생 및 이전 출생자만 신청 가능하며 출생 연도를 기준으로 한다. 연령 허위 기재 적발 시 즉시 하차 및 블락 처리한다. 한 뒷주당 최대 3캐릭터를 운영할 수 있으며 다중 캐릭터의 활동이 저조할 경우 경고한다. 별도의 최소 활동량 기준은 없다.</p></details>
+  <details class="rv"><summary><span class="no foil">II</span>교류 및 관계</summary><p>선관, 연애, 결혼, 고백, 다각관계, 불륜, DM 교류를 허용한다. 세계관 내 금기 위반은 운영 규칙 위반이 아니며 캐릭터는 설정에 따른 결과를 맞을 수 있다. 타인의 대사·행동·감정·결과를 임의로 결정하거나 관계를 강요하지 않는다.</p></details>
+  <details class="rv"><summary><span class="no foil">III</span>수위 및 폭력</summary><p>관능적인 분위기와 성관계가 있었음을 간접적으로 암시하는 표현은 허용한다. 성행위의 직접적 묘사 및 이미지, 성기 노출 이미지는 금지한다. 사망·살인·부상·폭력·피폐 서사는 허용하되 장기 노출, 안구 훼손 등 적나라하고 혐오감을 유발하는 고어 묘사 및 이미지는 금지한다. 타 캐릭터의 사망·부상은 해당 뒷주의 동의가 필요하다.</p></details>
+  <details class="rv"><summary><span class="no foil">IV</span>세계관 및 권능</summary><p>현실 시간과 세계관 시간은 일치한다. 14일간 궁전 사유지 밖 출입은 불허한다. 정신계 능력은 허용하되, 타인의 생각을 읽거나 정신을 지배하는 등 타 캐릭터의 자유를 침해하는 능력은 불허한다. 타인의 설정이나 권능을 무단으로 가져오지 않는다. 세계관에 중대한 영향을 미치는 사건은 운영진과 사전 협의한다.</p></details>
+  <details class="rv"><summary><span class="no foil">V</span>뒷주 및 기본 매너</summary><p>뒷주 공개는 봇계 종료 이후 가능하다. 기간 중 공개적으로 뒷주를 밝힌 사실이 확인되면 하차 처리한다. 캐릭터 간 적대, 차별, 멸시, 거친 언행은 허용하나 뒷주에 대한 비방이나 인신공격은 금지한다. 설정에 따른 대우를 감안할 수 있는 분만 지원 바란다. 과도한 언행은 운영진이 제지할 수 있다.</p></details>
+
+  <div class="frame contact rv">
+    <div class="k">CONTACT · 문의</div>
+    <p>문제나 건의사항이 생기면 먼저 <b>공식 계정</b>으로 DM 주세요.<br><span style="color:var(--mute);font-size:14px">빠른 소통이 필요한데 연락이 닿지 않을 때는 <b>라 계정</b> 또는 <b>바스테트 계정</b>으로 DM 주세요.</span></p>
+    <a class="xlink" href="https://x.com/land_ofgods" target="_blank" rel="noopener">공식 계정 · @land_ofgods</a>
+  </div>
+</div></section>
+
+<!-- ═══════════ 신청 ═══════════ -->
+<section class="panel" id="apply" role="tabpanel"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Chapter VI · Your Invitation</div>
+    <h2 class="foil">모집 및 신청 양식</h2>
+    <div class="orn"><i></i><span class="glyph">𓏞</span><i></i></div>
+  </div>
+  <p class="center muted" style="margin-bottom:30px">분류를 선택하면 아래 양식이 바뀝니다.</p>
+
+  <div class="roles">
+    <button class="role rv" data-kind="신"><div class="collar"></div><div class="seat"><span class="foil">10</span><em>/ 34</em></div><div class="left">남은 자리 <b>24</b></div><b>신</b><span class="d">관장 영역 고정<br>인간계 직업 중복 허용<small>운영진 4 · 사전 마감 6 확정</small></span></button>
+    <button class="role rv" data-kind="상류층 초청객"><div class="collar"></div><div class="seat"><span class="foil">0</span><em>/ 3</em></div><div class="left">남은 자리 <b>3</b></div><b>상류층 초청객</b><span class="d">직업 자유<br>콘셉트가 겹치면<br>후순서 신청자에게 조정 요청</span></button>
+    <button class="role rv" data-kind="궁전 사용인"><div class="collar"></div><div class="seat"><span class="foil">0</span><em>/ 2</em></div><div class="left">남은 자리 <b>2</b></div><b>사용인</b><span class="d">직책 택 1<br>선착순 · 중복 불허</span></button>
+    <button class="role rv" data-kind="반신"><div class="collar"></div><div class="seat"><span class="foil">0</span><em>/ 1</em></div><div class="left">남은 자리 <b>1</b></div><b>반신</b><span class="d">박해와 감찰 설정 숙지 필수<br>혈통 · 권능은 운영진과 협의<br>사전 참가 불가 · 1월 개장부터 활동<br><b style="display:inline;color:var(--gold-l);font-size:inherit;letter-spacing:.5px;font-weight:600">꾸준한 활동이 가능한 분만 지원</b></span></button>
+  </div>
+  <p class="center muted" style="margin-top:16px;font-size:12.5px;line-height:1.8">※ 사전 신청 인원만 반영된 숫자이며, 실시간으로 업데이트되지 않습니다.<br>공석이 궁금하시다면 공식 계정 <a href="https://x.com/land_ofgods" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid var(--gold-d)">@land_ofgods</a>로 연락해 주세요.</p>
+
+  <div class="frame preentry rv">
+    <div class="pe-k">PRE-ENTRY · 사전 참가</div>
+    <div class="pe-row">
+      <div class="pe-num"><span class="foil">10</span><em>/ 15</em><small>남은 자리 <b>5</b></small></div>
+      <div class="pe-txt"><p><b>2026년 12월 사전 활동(연회 준비)</b>부터 함께할 참가자를 정원 15명까지 받습니다. 운영진 4명과 사전 마감 6명을 포함해 현재 10명입니다.</p>
+      <p class="muted">신·초청객·사용인 모두 신청할 수 있으며(<b style="color:var(--gold-l)">반신은 사전 참가 불가</b>), 신청서의 [사전 참가 희망 여부]에 표시해 주세요. 정원이 차면 2027년 1월 개장부터 활동합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="frame demiNote" id="demiNote" style="display:none">
+    <div class="pe-k">NOTICE · 반신 지원 안내</div>
+    <p>반신은 단 <b>한 명</b>뿐인 역할이며, 세계관 서사의 중심에 놓이는 자리입니다.<br>중도 이탈 시 대체가 어려우니 <b>기간 내내 꾸준히 활동할 자신이 있는 분</b>만 지원해 주세요.</p>
+    <p class="dn-sub">반신은 <b>라의 감시 명분</b>으로 초대되며, 객실은 3층 끝방에 배정됩니다.<br>[신족 부모]와 [초대를 받아들인 이유]는 <b>공란으로 제출</b>한 뒤 운영진과 협의하여 작성해도 됩니다.</p>
+  </div>
+
+  <div class="block" id="staffPos" style="display:none">
+    <div class="center"><div class="eyebrow">Household Positions · 사용인 직책</div></div>
+    <div class="pgh"><span>RETAINERS</span>주최자 측 전속</div>
+    <div class="posgrid">
+      <div class="pos"><b>아서 카벤디시의 전속 메이드<em>라</em></b><span>3층 사적 객실을 맡아, 주인의 하루를 가장 가까이에서 본다.</span></div>
+      <div class="pos"><b>아서 카벤디시의 수석 집사<em>라</em></b><span>아케트의 살림과 사용인 전체를 총괄하는 우두머리.</span></div>
+      <div class="pos"><b>사브리나 발렌타인의 전속 드레서<em>바스테트</em></b><span>매일 밤의 드레스와 보석을 고르고, 그녀의 비밀을 제일 먼저 듣는다.</span></div>
+      <div class="pos"><b>사브리나 발렌타인의 비서<em>바스테트</em></b><span>초대장을 쓰고 손님 명단을 관리한다. 누가 누구 옆에 앉는지 정하는 사람.</span></div>
+      <div class="pos"><b>사히르 엘샤리프의 비서<em>아누비스</em></b><span>일정과 서류를 정리한다. 그가 무엇을 조사하는지는 묻지 않는 것이 규칙.</span></div>
+      <div class="pos"><b>사히르 엘샤리프의 경호원<em>아누비스</em></b><span>그림자처럼 따라붙는 그의 호위. 출입 기록도 함께 살핀다.</span></div>
+      <div class="pos"><b>아자르 나세르의 소장품 관리인<em>아포피스</em></b><span>궁전의 유물과 자료실 열쇠를 맡는다. 아는 것이 많을수록 위험해지는 자리.</span></div>
+      <div class="pos"><b>아자르 나세르의 연회 보좌<em>아포피스</em></b><span>무도회와 연회의 무대 뒤를 꾸린다. 모든 소동을 가장 먼저 목격한다.</span></div>
+    </div>
+    <div class="pgh"><span>HOUSEHOLD</span>궁전 소속</div>
+    <div class="posgrid">
+      <div class="pos"><b>3층 끝방 담당 시종</b><span>반신의 시중을 든다. 그리고 그 방에서 일어나는 일을 보고한다.</span></div>
+      <div class="pos"><b>객실층 메이드</b><span>2층 객실을 돌보는 사용인. 닫힌 문 너머의 소리를 듣는 일이 잦다.</span></div>
+      <div class="pos"><b>수석 요리사</b><span>만찬의 모든 접시를 책임진다.</span></div>
+      <div class="pos"><b>라운지 바텐더</b><span>밤의 라운지를 지키며, 취한 손님들의 비밀을 듣는다.</span></div>
+      <div class="pos"><b>와인 셀러 소믈리에</b><span>지하 저장고의 열쇠를 가진 사람.</span></div>
+      <div class="pos"><b>상주 의료인</b><span>2층 의무실을 지킨다. 다친 이유는 묻지 않는다.</span></div>
+      <div class="pos"><b>정원사</b><span>온실과 장미 정원, 강변 산책로를 가꾼다.</span></div>
+      <div class="pos"><b>전속 연주자</b><span>음악실과 대연회장의 음악을 맡는다.</span></div>
+    </div>
+    <p class="center muted" style="margin-top:22px;font-size:13px;line-height:1.8">위 직책은 가이드일 뿐이며, 운영진과 협의를 통해 다른 직책도 가능합니다.<br>그 외 사용인은 NPC로 존재합니다.</p>
+  </div>
+
+  <div class="frame formbox rv">
+    <div class="formhead">
+      <b>APPLICATION · <span id="kindLabel">신</span></b>
+      <div><button class="copy" id="copyBtn">양식 복사</button><span id="status" role="status"></span></div>
+    </div>
+    <textarea id="form" aria-label="신청 양식"></textarea>
+  </div>
+  <p class="center muted" style="margin-top:18px;font-size:13px">양식을 작성해 복사한 뒤, <a href="https://x.com/land_ofgods" target="_blank" rel="noopener" style="color:var(--gold-l);text-decoration:underline">공식 계정 @land_ofgods</a> DM으로 제출해 주세요.<br>이 페이지는 신청서를 서버에 전송하지 않습니다.</p>
+</div></section>
+
+</main>
+
+<footer><div class="collar" aria-hidden="true"></div><div class="wsun" data-wsun></div>THE LAND OF GODS<br><span style="font-size:10px;letter-spacing:4px">FICTIONAL ROLEPLAY COMMUNITY · 2027</span></footer>
+
+<script>
+/* ════════════════════════════════════════════
+   이미지 넣는 곳 — 따옴표 안에 이미지 주소(URL)를 붙여 넣으면 자동 적용됩니다.
+   비워 두면 금색 자리표시가 보입니다.
+   ════════════════════════════════════════════ */
+/* 라 초상 (파일 안에 내장됨) */
+const RA_IMG = 'images/host_ra.jpg';
+/* 바스테트 초상 (파일 안에 내장됨) */
+const BASTET_IMG = 'images/host_bastet.jpg';
+/* 아누비스 초상 (파일 안에 내장됨) */
+const ANUBIS_IMG = 'images/host_anubis.jpg';
+/* 세계관 배너 (파일 안에 내장됨) */
+const WORLD_IMG = 'images/banner_world.jpg';
+/* 아케트 외관 배너 (파일 안에 내장됨) */
+const PALACE_IMG = 'images/banner_palace.jpg';
+/* 층별 이미지 (파일 안에 내장됨) — 지하1층, 1층, 2층, 3층, 정원 */
+const FLOOR_IMGS = [
+'images/floor_b1.jpg',
+'images/floor_1f.jpg',
+'images/floor_2f.jpg',
+'images/floor_3f.jpg',
+'images/floor_garden.jpg'
+];
+/* 라 명함 (파일 안에 내장됨) */
+const RA_CARD_IMG = 'images/card_ra.jpg';
+/* 아포피스 초상 (파일 안에 내장됨) */
+const APOPHIS_IMG = 'images/host_apophis.jpg';
+/* 아누비스 명함 (파일 안에 내장됨) */
+const ANUBIS_CARD_IMG = 'images/card_anubis.jpg';
+/* 라 인간계 모습 (파일 안에 내장됨) */
+const RA_HUMAN_IMG = 'images/human_ra.jpg';
+/* 바스테트 인간계 모습 (파일 안에 내장됨) */
+const BASTET_HUMAN_IMG = 'images/human_bastet.jpg';
+/* 아누비스 인간계 모습 (파일 안에 내장됨) */
+const ANUBIS_HUMAN_IMG = 'images/human_anubis.jpg';
+/* 아포피스 인간계 모습 (파일 안에 내장됨) */
+const APOPHIS_HUMAN_IMG = 'images/human_apophis.jpg';
+
+const IMG = {
+  hero:   '',   // 첫 화면 배경 (가로형, 어두운 톤 추천)
+  world:  WORLD_IMG,   // 세계관 배너 21:9
+  palace: PALACE_IMG,   // 아케트 외관 배너 21:9
+  floors: FLOOR_IMGS,   // 층별 이미지 4:3 — 지하1층, 1층, 2층, 3층, 정원 순서
+  hosts:  [RA_IMG, ANUBIS_IMG, BASTET_IMG, APOPHIS_IMG],
+  hostsHuman: [RA_HUMAN_IMG, ANUBIS_HUMAN_IMG, BASTET_HUMAN_IMG, APOPHIS_HUMAN_IMG]   // 운영진 인간계(현대) 모습 3:4 — 있으면 초상 아래 전환 버튼이 생깁니다        // 운영진 초상 3:4 — 라, 아누비스, 바스테트, 아포피스 순서
+};
+
+const hosts = [
+  ['RA · MALE','라','RA','주최자 · 궁전 소유주','최고신이자 르 세르클 솔레르의 주최자, 궁전 아케트의 소유주. 규율에 대한 최종 결정권을 지닌다.','태양, 창조, 신들의 통치','매, 태양 원반'],
+  ['ANUBIS · MALE','아누비스','ANUBIS','율법 감찰 · 라의 측근','라와 오랜 친분을 지닌 측근. 신계 율법의 감찰을 맡아, 금기를 어긴 신을 조사하고 조기 복권의 증명을 확인한다.','장례, 미라, 망자의 인도','검은 자칼'],
+  ['BASTET · FEMALE','바스테트','BASTET','공동 운영진 · 초대장과 손님 관리','최고신 라의 오랜 친우이자 공동 운영진. 초대장 발송과 손님 관리를 맡는다. 습관적인 유혹에도 라는 무반응에 가깝다.','가정, 보호, 기쁨, 음악','고양이, 시스트럼'],
+  ['APOPHIS · MALE','아포피스','APOPHIS','연회 총괄 · 아케트 소장품 관리','태초의 혼돈을 상징하는 거대한 뱀이자, 태양신 라와 대립하는 존재. 그럼에도 지금은 라의 곁에서 연회의 공식 행사와 아케트의 소장품을 맡고 있다.','혼돈, 어둠, 태초의 뱀','거대한 뱀']
+];
+
+/* ════════════════════════════════════════════
+   운영진 상세 설정 — 사람마다 항목을 원하는 만큼 추가할 수 있습니다.
+   { en:'영문 소제목', t:'한글 소제목', html:`<p>문단</p><p>문단</p>` }
+   예) { en:'PERSONALITY', t:'성격', html:`<p>...</p>` }
+   ════════════════════════════════════════════ */
+const RA_CORP =
+  `<div class="corp">
+     <div class="corp-name">RA SOLARIS GROUP</div>
+     <div class="corp-kr">라 솔라리스 그룹 · 설립자 겸 최고경영자</div>
+     <p class="corp-desc">인간계에서는 다국적 에너지·첨단기술 복합기업을 일군 설립자로 알려져 있다. 본사는 카이로에 두었지만 정작 그는 영국에 머물며 그룹을 움직인다. 태양광에서 핵융합, 우주 발전까지, 세계의 전력이 그의 손을 거친다.</p>
+     <div class="corp-biz">
+       <div><b>국적 · 거주</b><span>영국인 · 인간계 신분상 35세</span><span>런던 근교의 오래된 영지 저택</span></div>
+       <div><b>평판</b><span>품위 있고 냉철한 경영자</span><span>좀처럼 모습을 드러내지 않는 회장</span></div>
+     </div>
+     <div class="corp-biz" style="border-top:0">
+       <div><b>발전</b><span>태양광 발전 · 초고효율 태양전지</span><span>차세대 핵융합 에너지</span><span>우주 태양광 발전</span></div>
+       <div><b>인프라</b><span>국가 단위 전력 인프라</span><span>에너지 저장 및 공급망 관리</span></div>
+     </div>
+     <div class="mood"><span>절대적</span><span>우아함</span><span>냉철함</span><span>위엄</span></div>
+     <div class="corp-card"><img src="${RA_CARD_IMG}" alt="라 솔라리스 그룹 라의 명함"></div>
+     <div class="corp-motto"><span class="foil">The World Beneath One Sun.</span><small>하나의 태양 아래 존재하는 세계.</small></div>
+   </div>`;
+
+/* 이름판 상형문자 — 라(태양), 아누비스(자칼), 바스테트(고양이), 아포피스(뱀) */
+const HOST_GLYPHS = [
+  '<svg class="hg" viewBox="49 -728 704 704" aria-hidden="true"><path transform="scale(1,-1)" d="M401 24Q328 24 264.5 51.5Q201 79 152.5 127.5Q104 176 76.5 239.5Q49 303 49 376Q49 449 76.5 512.5Q104 576 152.5 624.5Q201 673 264.5 700.5Q328 728 401 728Q474 728 537.5 700.5Q601 673 649.5 624.5Q698 576 725.5 512.5Q753 449 753 376Q753 303 725.5 239.5Q698 176 649.5 127.5Q601 79 537.5 51.5Q474 24 401 24ZM401 43Q470 43 530.0 69.0Q590 95 635.5 140.5Q681 186 707.0 246.5Q733 307 733 376Q733 445 707.0 505.0Q681 565 635.5 611.0Q590 657 530.0 682.5Q470 708 401 708Q332 708 271.5 682.5Q211 657 165.5 611.0Q120 565 94.0 505.0Q68 445 68 376Q68 307 94.0 246.5Q120 186 165.5 140.5Q211 95 271.5 69.0Q332 43 401 43ZM401 302Q370 302 348.5 323.5Q327 345 327 376Q327 407 348.5 428.5Q370 450 401 450Q431 450 453.0 428.5Q475 407 475 376Q475 345 453.0 323.5Q431 302 401 302ZM401 322Q424 322 439.5 338.0Q455 354 455 376Q455 399 439.5 414.5Q424 430 401 430Q379 430 363.0 414.5Q347 399 347 376Q347 354 363.0 338.0Q379 322 401 322Z"/></svg>',
+  '<svg class="hg" viewBox="49 -1065 1190 1190" aria-hidden="true"><path transform="scale(1,-1)" d="M1235 -15Q1177 12 1147.0 67.0Q1117 122 1090 201Q1080 230 1069.5 268.0Q1059 306 1048.0 345.5Q1037 385 1025.0 418.0Q1013 451 999 469H996L1037 336Q1039 332 1040.0 327.0Q1041 322 1041 317Q1041 301 1030.0 290.5Q1019 280 993 280H841Q837 279 815.5 276.5Q794 274 770 274Q755 274 732.0 275.5Q709 277 697 279Q696 276 695.0 273.5Q694 271 693 269H599V313Q601 319 615.0 334.5Q629 350 656 350Q671 350 690.5 346.0Q710 342 723 337Q740 339 773.5 345.5Q807 352 854 355Q833 371 810.0 393.5Q787 416 774 434Q758 423 723.0 404.5Q688 386 643.5 372.0Q599 358 552 358H522V337Q522 309 507.5 297.0Q493 285 472.0 282.5Q451 280 433 280H320Q312 280 297.5 279.5Q283 279 266 277Q247 276 228.0 274.5Q209 273 198 273Q187 273 170.0 276.0Q153 279 141 282L132 269H49V320Q56 331 73.0 342.5Q90 354 112 354Q124 354 138.0 350.0Q152 346 160 341Q172 343 208.0 347.5Q244 352 290.0 357.5Q336 363 375 368L371 398Q362 404 339.5 424.0Q317 444 302 472Q296 485 286.0 517.0Q276 549 265.5 588.5Q255 628 247 661Q212 670 176.5 679.5Q141 689 106 697Q83 703 68.0 715.0Q53 727 53 743V770L140 773Q151 787 169.0 800.5Q187 814 206.0 823.5Q225 833 236 834Q245 859 247.5 890.0Q250 921 250 955H273Q280 944 289.5 924.5Q299 905 303 887Q309 919 309 955H332Q341 939 350.0 913.5Q359 888 359 866Q359 853 354.5 835.5Q350 818 342 803Q356 784 368.0 760.0Q380 736 390 715Q393 709 396.0 701.0Q399 693 402 685Q413 656 427.5 626.0Q442 596 458 590Q483 583 512.5 581.0Q542 579 566 579Q589 579 623.0 585.0Q657 591 685 596Q727 604 764.0 609.5Q801 615 836 615Q901 615 954.0 586.0Q1007 557 1047.5 512.5Q1088 468 1117.5 419.0Q1147 370 1165.5 328.0Q1184 286 1192 264Q1215 202 1227.0 140.5Q1239 79 1239 29Q1239 22 1238.0 9.0Q1237 -4 1235 -15ZM256 835H285Q286 840 286.5 846.0Q287 852 287 859Q287 873 281.0 891.5Q275 910 270 921Q269 899 266.0 877.0Q263 855 256 835ZM1219 16V29Q1219 78 1208.0 136.0Q1197 194 1174 257Q1167 276 1150.0 315.5Q1133 355 1105.5 403.0Q1078 451 1038.5 495.0Q999 539 948.5 567.5Q898 596 836 596Q805 596 767.5 590.0Q730 584 688 576Q661 571 626.5 565.5Q592 560 566 560Q541 560 510.0 562.0Q479 564 452 572Q430 581 413.0 613.5Q396 646 383 678Q380 686 377.5 693.0Q375 700 373 707Q363 727 353.0 748.5Q343 770 332 787Q330 784 327.0 781.0Q324 778 322 776L309 792Q322 806 330.5 825.5Q339 845 339 866Q339 878 335.5 893.0Q332 908 328 918Q326 896 322.0 875.0Q318 854 311 835Q303 813 298.0 804.5Q293 796 290 791L273 802Q275 805 277.0 808.5Q279 812 280 815Q234 815 205.5 800.0Q177 785 151 754L73 753V738L143 737V725L94 722Q102 717 111 716L264 677Q272 643 282.0 602.5Q292 562 302.5 528.5Q313 495 320 481Q329 465 343.0 450.5Q357 436 369 425Q368 430 368.0 434.0Q368 438 368 442Q368 462 371.0 483.0Q374 504 380 518L397 510Q393 498 390.5 479.0Q388 460 388 442Q388 432 389.5 416.5Q391 401 396 354L155 321Q149 326 137.5 330.0Q126 334 112 334Q98 334 86.0 327.5Q74 321 68 314V289H79V306H90V289H104V306H115V289H122Q124 293 127.5 297.5Q131 302 132 304Q145 300 164.0 296.5Q183 293 198 293Q209 293 227.0 294.5Q245 296 264 297Q281 298 296.5 299.0Q312 300 320 300H433Q447 300 463.5 301.5Q480 303 491.5 311.0Q503 319 503 337V445H522V378H552Q592 378 633.0 391.0Q674 404 708.5 421.5Q743 439 763 452Q758 463 752.0 484.5Q746 506 746 515H765Q765 508 769.5 490.0Q774 472 779 463Q785 451 799.0 434.5Q813 418 831.0 401.5Q849 385 865.5 372.0Q882 359 892 355L889 338Q829 338 788.0 330.0Q747 322 718 317Q707 322 689.0 326.0Q671 330 656 330Q642 330 632.0 322.5Q622 315 618 308V289H631V306H642V289H656V306H667V289H679Q683 297 685 303Q706 297 728.0 295.5Q750 294 770 294Q788 294 808.0 296.0Q828 298 839 299H993Q1021 299 1021 317Q1021 324 1018 331L978 458Q978 470 980.5 485.5Q983 501 988 506Q1014 481 1031.5 444.0Q1049 407 1061.5 365.5Q1074 324 1085.0 283.0Q1096 242 1108 208Q1134 133 1157.0 85.5Q1180 38 1219 16ZM232 766Q218 766 218 776Q218 786 232 786Q247 786 247 776Q247 766 232 766Z"/></svg>',
+  '<svg class="hg" viewBox="-26 -1069 1070 1070" aria-hidden="true"><path transform="scale(1,-1)" d="M100 -1Q98 16 101.5 34.5Q105 53 116.5 65.5Q128 78 149 78Q156 78 163.0 77.5Q170 77 177 74L196 92Q200 100 206.0 133.0Q212 166 219.0 209.0Q226 252 231 289Q227 294 212.5 314.0Q198 334 184.5 361.5Q171 389 171 416Q171 430 177.5 456.0Q184 482 192 511Q201 544 208.5 577.0Q216 610 216 632Q216 673 204.0 697.5Q192 722 176.5 733.0Q161 744 150 744H104L70 778L74 800Q71 803 66.0 807.0Q61 811 57 814L49 871L181 962H185Q189 1005 198.5 1035.0Q208 1065 227 1069Q238 1068 248.0 1050.5Q258 1033 265 1007Q274 1027 285.0 1039.0Q296 1051 307 1051Q318 1051 324.5 1033.0Q331 1015 334.0 989.0Q337 963 337 938V925Q339 922 341.0 919.0Q343 916 344 914Q348 907 355.5 884.5Q363 862 372.5 834.0Q382 806 389 782L392 771Q397 752 405.0 729.0Q413 706 431 695Q439 690 457.0 684.0Q475 678 497 671Q529 661 566.5 647.5Q604 634 632 617Q661 598 688.5 573.5Q716 549 740 520Q778 542 818.5 553.5Q859 565 902 565Q936 565 952.0 559.0Q968 553 968 532Q968 513 948.0 507.0Q928 501 899 500Q865 498 832.5 489.5Q800 481 774 467Q812 405 834.0 328.5Q856 252 856 167Q856 122 852.5 78.5Q849 35 835 0H461L425 11Q417 5 407 -1H339Q339 11 341.0 30.5Q343 50 354.5 65.5Q366 81 395 81Q414 81 426.0 76.0Q438 71 443 65L599 78Q594 84 579.0 101.0Q564 118 546.5 142.5Q529 167 514.0 194.0Q499 221 494 246Q452 260 408.5 266.0Q365 272 330 273V270H329V256Q320 235 309.0 209.5Q298 184 288.5 161.5Q279 139 274 127Q270 116 263.0 95.0Q256 74 248.0 51.5Q240 29 234 10L203 8L187 -1ZM204 963 249 965Q250 967 250.5 969.0Q251 971 252 974Q248 1002 242.0 1023.5Q236 1045 229 1045Q219 1045 213.0 1022.0Q207 999 204 963ZM119 18H182L198 27H223Q226 37 232.0 57.5Q238 78 245.0 99.5Q252 121 256 134Q260 146 269.5 167.5Q279 189 290.0 214.0Q301 239 310 259V335H330V292Q366 291 408.5 285.5Q451 280 492 268Q493 291 504.5 320.5Q516 350 542.0 372.5Q568 395 611 396Q632 429 660.0 458.0Q688 487 722 509Q700 537 675.0 559.5Q650 582 622 600Q594 618 558.5 630.5Q523 643 491 652Q468 660 449.5 666.0Q431 672 420 678Q398 692 388.0 718.0Q378 744 373 766L369 780V779Q361 803 350.0 837.0Q339 871 332 891Q331 893 329.0 898.0Q327 903 325 906Q323 901 319.5 896.0Q316 891 313 887L301 895Q307 903 312.0 913.0Q317 923 318 942Q319 960 317.5 981.0Q316 1002 313.0 1017.0Q310 1032 305 1032Q295 1032 286.0 1012.5Q277 993 268 964Q267 960 264.0 949.5Q261 939 257 920L238 924Q240 929 241.0 934.5Q242 940 243 945Q228 945 212.0 944.5Q196 944 187 943Q182 940 162.0 926.5Q142 913 116.5 896.0Q91 879 68 864L75 823L89 809H134V790H91L89 783L110 763H150Q165 763 185.0 750.0Q205 737 220.5 708.5Q236 680 236 632Q236 610 227.5 574.5Q219 539 210 506Q203 478 197.0 454.0Q191 430 191 416Q191 394 202.0 371.0Q213 348 226 329Q224 346 222.0 366.0Q220 386 220 407Q220 445 235.5 475.5Q251 506 264 525L280 515Q267 496 253.0 467.5Q239 439 239 407Q239 380 243.0 347.5Q247 315 251 295Q247 264 241.5 229.5Q236 195 230.5 163.5Q225 132 220.5 110.5Q216 89 213 83L181 53H175Q173 55 168.5 57.0Q164 59 154 59Q138 59 130.5 51.0Q123 43 121.0 33.0Q119 23 119 18ZM207 859Q188 859 179.0 865.5Q170 872 165 878Q167 883 176.5 892.5Q186 902 201 902Q218 902 228.0 893.5Q238 885 249 876Q242 871 230.5 865.0Q219 859 207 859ZM207 872Q217 872 225 878Q220 883 216.0 886.5Q212 890 205 890Q198 890 194.0 886.0Q190 882 189 878Q191 877 195.0 874.5Q199 872 207 872ZM103 840Q99 840 92.5 842.0Q86 844 81 845V854Q83 856 89.0 861.0Q95 866 103 866Q123 866 123 853Q123 840 103 840ZM711 19H756Q699 63 657.5 119.0Q616 175 616 251Q616 331 657.5 388.5Q699 446 757 479Q796 502 832.0 509.5Q868 517 899 519Q920 521 934.5 524.0Q949 527 949 532Q949 542 937.5 544.0Q926 546 902 546Q847 546 791.5 523.5Q736 501 690.0 460.5Q644 420 616.0 366.5Q588 313 588 251Q588 208 607.5 163.0Q627 118 656.0 80.0Q685 42 711 19ZM789 19 822 20Q831 47 834.0 87.0Q837 127 837 167Q837 250 816.0 323.5Q795 397 759 458Q715 428 682 385Q705 378 719.0 367.0Q733 356 739 348L724 336Q719 343 706.0 352.5Q693 362 671 369Q636 313 636 251Q636 200 657.5 158.0Q679 116 714.0 82.0Q749 48 789 19ZM358 18H402Q405 20 411.0 24.0Q417 28 421 31L463 19H682Q656 46 630.0 84.0Q604 122 586.5 165.5Q569 209 569 251Q569 316 600 375Q565 371 545.0 349.0Q525 327 517.5 301.0Q510 275 512 257Q517 232 535.5 199.5Q554 167 578.0 135.5Q602 104 623 83L617 60Q597 58 565.0 55.0Q533 52 499.0 49.0Q465 46 438 44Q434 50 422.5 56.0Q411 62 395 62Q379 62 371.0 52.5Q363 43 360.5 32.5Q358 22 358 18Z"/></svg>',
+  '<svg class="hg" viewBox="49 -1123 1176 1176" aria-hidden="true"><path transform="scale(1,-1)" d="M335 168Q272 168 231.0 198.0Q190 228 170.5 279.5Q151 331 151 394Q151 423 159.0 461.5Q167 500 178.0 540.5Q189 581 199 614Q213 658 223.5 698.5Q234 739 234 766Q234 783 226.5 788.5Q219 794 211 794Q198 794 185.0 790.0Q172 786 157 786Q115 786 87.0 799.0Q59 812 54 819V824H49V837Q54 849 67.0 864.5Q80 880 104.5 891.0Q129 902 167 902Q237 902 272.5 867.5Q308 833 308 781Q308 747 294.5 695.5Q281 644 265 588Q249 533 235.0 479.5Q221 426 221 391Q221 322 251.5 280.0Q282 238 338 238Q378 238 400.5 260.0Q423 282 432.5 313.0Q442 344 442 371Q442 391 438.5 424.5Q435 458 431 491Q427 523 423.5 555.0Q420 587 420 608Q420 641 424.5 675.0Q429 709 442.5 738.5Q456 768 481.5 786.0Q507 804 548 804Q603 804 631.0 779.5Q659 755 669.0 719.0Q679 683 679 649Q679 633 674.5 596.0Q670 559 665 516Q658 469 652.5 424.5Q647 380 647 360Q647 329 651.5 301.0Q656 273 674.0 255.5Q692 238 731 238Q762 238 781.0 253.0Q800 268 809.5 290.5Q819 313 822.5 338.0Q826 363 826 382Q826 402 823.5 431.5Q821 461 817 492Q814 523 811.5 551.5Q809 580 809 602Q809 632 812.0 667.0Q815 702 826.5 733.0Q838 764 864.5 784.0Q891 804 937 804Q993 804 1021.0 780.5Q1049 757 1058.5 722.0Q1068 687 1068 652Q1068 631 1065.0 596.5Q1062 562 1057.5 523.0Q1053 484 1048 447Q1044 407 1040.0 375.0Q1036 343 1036 332Q1036 277 1055.0 253.0Q1074 229 1101 229Q1134 229 1156.0 235.5Q1178 242 1209 255L1225 229Q1207 207 1172.5 187.5Q1138 168 1100 168Q1054 168 1024.0 190.5Q994 213 980.0 250.0Q966 287 966 332Q966 355 971.0 393.5Q976 432 981 472Q988 517 993.5 562.0Q999 607 999 635Q999 679 988.0 706.5Q977 734 939 734Q911 734 898.0 715.0Q885 696 881.5 668.5Q878 641 878 615Q878 597 881.0 566.5Q884 536 887 503Q891 469 893.5 439.0Q896 409 896 389Q896 373 894.0 346.0Q892 319 884.5 288.5Q877 258 860.0 230.5Q843 203 812.5 185.5Q782 168 734 168Q679 168 647.0 187.0Q615 206 600.5 235.5Q586 265 582.0 298.0Q578 331 578 359Q578 388 583.0 430.0Q588 472 595 513Q600 550 604.5 582.5Q609 615 609 634Q609 677 596.0 705.5Q583 734 551 734Q519 734 504.5 699.5Q490 665 490 617Q490 601 493.0 574.0Q496 547 500 517Q504 481 508.0 444.0Q512 407 512 380Q512 321 495.5 280.0Q479 239 452.5 214.5Q426 190 395.0 179.0Q364 168 335 168ZM335 188Q369 188 405.5 206.0Q442 224 467.0 266.5Q492 309 492 380Q492 406 488.5 442.5Q485 479 480 515Q476 546 473.0 573.0Q470 600 470 617Q470 673 489.5 713.5Q509 754 551 754Q594 754 611.5 719.5Q629 685 629 634Q629 613 624.5 580.0Q620 547 614 510Q608 468 602.5 427.0Q597 386 597 359Q597 334 600.5 304.5Q604 275 617.0 248.5Q630 222 657.5 205.0Q685 188 734 188Q776 188 802.5 204.0Q829 220 844.0 245.0Q859 270 866.0 298.0Q873 326 874.5 350.5Q876 375 876 389Q876 407 873.5 437.5Q871 468 868 501Q864 534 861.5 565.0Q859 596 859 615Q859 645 863.0 677.5Q867 710 884.0 732.0Q901 754 939 754Q989 754 1003.5 721.0Q1018 688 1018 635Q1018 604 1012.5 559.5Q1007 515 1001 469Q995 428 990.5 390.5Q986 353 986 332Q986 273 1013.5 230.5Q1041 188 1100 188Q1132 188 1159.5 200.5Q1187 213 1202 229L1200 233Q1178 223 1156.5 216.0Q1135 209 1101 209Q1066 209 1041.5 238.0Q1017 267 1017 332Q1017 359 1029 450Q1034 487 1038.5 526.0Q1043 565 1046.0 598.5Q1049 632 1049 652Q1049 682 1041.0 713.0Q1033 744 1009.0 764.5Q985 785 937 785Q898 785 875.5 767.0Q853 749 843.0 721.0Q833 693 830.5 661.0Q828 629 828 602Q828 582 831.0 553.5Q834 525 837 494Q840 463 843.0 433.5Q846 404 846 382Q846 360 842.0 332.0Q838 304 826.0 278.5Q814 253 791.5 236.0Q769 219 731 219Q683 219 661.0 239.5Q639 260 633.5 292.5Q628 325 628 360Q628 382 633.5 427.0Q639 472 645 519Q650 561 655.0 598.0Q660 635 660 649Q660 679 651.5 710.5Q643 742 619.0 763.5Q595 785 548 785Q513 785 491.5 768.5Q470 752 458.5 725.5Q447 699 443.0 668.0Q439 637 439 608Q439 588 442.5 557.0Q446 526 450 493Q455 459 458.0 426.5Q461 394 461 371Q461 340 450.0 304.5Q439 269 412.5 244.0Q386 219 338 219Q272 219 237.0 266.5Q202 314 202 391Q202 428 216.0 482.5Q230 537 246 594Q262 649 275.0 699.0Q288 749 288 781Q288 825 258.0 854.0Q228 883 167 883Q132 883 111.5 875.0Q91 867 81.0 856.5Q71 846 68 838H98V825H78Q84 820 104.0 812.5Q124 805 157 805Q171 805 184.0 809.5Q197 814 211 814Q225 814 239.5 804.5Q254 795 254 766Q254 737 242.5 696.0Q231 655 217 608Q201 553 186.0 497.0Q171 441 171 394Q171 336 188.0 289.5Q205 243 241.5 215.5Q278 188 335 188ZM158 843Q142 843 142 857Q142 873 158 873Q172 873 172 857Q172 843 158 843Z"/></svg>'
+];
+
+/* 별칭 (없으면 비워 두기) */
+const HOST_EPITHETS = ['', '', 'The Goddess of Pleasure and Protection', ''];
+
+/* 인간계 이름 — [한글, 영문] (없으면 비워 두기) */
+const HUMAN_NAMES = [
+  ['아서 카벤디시','ARTHUR CAVENDISH'],
+  ['사히르 엘샤리프','SAHIR EL-SHARIF'],
+  ['사브리나 발렌타인','SABRINA VALENTINE'],
+  ['아자르 나세르','AZAR NASSER']
+];
+
+const ANUBIS_CORP =
+  `<div class="corp">
+     <div class="corp-name">SAHIR HOLDINGS GROUP</div>
+     <div class="corp-kr">사히르 홀딩스 그룹 · 회장 겸 최고경영자</div>
+     <p class="corp-desc">인간계에서는 글로벌 투자·금융 기업을 이끄는 냉혹하고 위압적인 재벌로 알려져 있다. 막대한 자산과 영향력을 쥐고 있지만, 정작 인간의 부와 권력 자체에는 관심이 없다. 그에게 그것은 인간 사회를 움직이기 위한 도구일 뿐이다.</p>
+     <div class="corp-biz">
+       <div><b>국적 · 거주</b><span>이집트인 · 인간계 신분상 30세</span><span>카이로, 나일강이 내려다보이는 초고층 펜트하우스</span></div>
+       <div><b>평판</b><span>냉혹하고 위압적인 재벌</span><span>인간 사회의 권력 구조에 능숙</span></div>
+     </div>
+     <div class="mood"><span>고급스러움</span><span>퇴폐적</span><span>오만함</span><span>절제된 위압감</span></div>
+     <div class="corp-card"><img src="${ANUBIS_CARD_IMG}" alt="사히르 홀딩스 그룹 사히르의 명함"></div>
+     <div class="corp-motto"><span class="foil">Beyond Life, Beyond Power.</span><small>생을 넘어, 권력을 넘어.</small></div>
+   </div>`;
+
+const SECTIONS = [
+  /* 라 */
+  [
+    { en:'HUMAN IDENTITY', t:'인간계의 얼굴', html: RA_CORP },
+    { en:'CHARACTER', t:'인물', html:`
+      <ul class="traits">
+        <li>신들의 대만찬을 주최하는 최고신이자 아케트의 주인. 신계 규율에 대한 최종 결정권을 지닌다.</li>
+        <li>무엇보다 질서를 중시한다. 신과 인간의 과도한 친밀함을 경계하며, 율법을 어긴 신에게 예외를 두지 않는다.</li>
+        <li>감정의 기복이 거의 드러나지 않는다. 판단은 빠르고, 한번 내린 결정은 번복하지 않는다.</li>
+        <li>조기 복권을 바라는 신은 반드시 라의 앞에서 자신의 죄를 증명해야 한다.</li>
+        <li>바스테트의 습관적인 유혹에도 좀처럼 반응하지 않는다.</li>
+      </ul>` },
+    { en:'DIVINE POWERS', t:'권능', html:`
+      <div class="pw" style="grid-template-columns:1fr">
+        <div><span class="n">I</span><b>신격박탈 <span style="font-size:13px;color:var(--mute);font-weight:400;margin-left:6px">神格剝奪</span></b><p>자신보다 낮은 신격을 지닌 존재의 권능을 일시적으로 봉인한다.</p></div>
+      </div>` },
+    { en:'LIMITATIONS', t:'권능의 한계', html:`
+      <ul class="lim">
+        <li>자신과 같거나 높은 신격을 지닌 존재에게는 통하지 않는다.</li>
+        <li>봉인은 일시적이며, 시간이 지나면 권능은 되돌아온다.</li>
+        <li>신격을 영구히 빼앗는 일은 권능이 아닌 신계 율법의 판결로만 이루어진다.</li>
+      </ul>` },
+  ],
+  /* 아누비스 */
+  [
+    { en:'HUMAN IDENTITY', t:'인간계의 얼굴', html: ANUBIS_CORP },
+    { en:'CHARACTER', t:'인물', html:`
+      <ul class="traits">
+        <li>감정을 겉으로 드러내는 일이 드물다. 언제나 여유롭고 냉정하다.</li>
+        <li>목소리를 높이지 않아도 상대를 압도하는 분위기를 지녔다.</li>
+        <li>인간의 부와 권력에는 관심이 없지만, 인간 사회의 권력 구조를 능숙하게 이용한다.</li>
+      </ul>` },
+    { en:'DIVINE POWERS', t:'권능', html:`
+      <div class="pw">
+        <div><span class="n">I</span><b>영혼의 심판</b><p>죽은 자의 영혼과 생전의 행적을 읽고 죄와 업을 심판한다. 심판의 결과는 외부의 권력으로 뒤집을 수 없다.</p></div>
+        <div><span class="n">II</span><b>죽음의 영역</b><p>주변 공간을 사후 세계와 겹치게 만든다. 영역 안에서는 영혼이 숨거나 도망치기 어렵고, 아누비스의 권능이 극대화된다.</p></div>
+      </div>` },
+    { en:'LIMITATIONS', t:'권능의 한계', html:`
+      <ul class="lim">
+        <li>죽은 자를 완전히 되살릴 수는 없다.</li>
+        <li>심판이 끝난 영혼의 운명을 임의로 번복할 수 없다.</li>
+        <li>죽음의 영역을 오래 유지할수록 신력이 소모된다.</li>
+        <li>생명과 죽음의 질서를 무시하는 행위에는 대가가 따른다.</li>
+      </ul>` },
+  ],
+  /* 바스테트 */
+  [
+    { en:'HUMAN IDENTITY', t:'인간계의 얼굴', html:`
+      <div class="corp">
+        <div class="corp-name">SABRINA VALENTINE</div>
+        <div class="corp-kr">할리우드 배우 · Hollywood's White Cat</div>
+        <p class="corp-desc">인간계에서는 아카데미 여우주연상을 거머쥔 할리우드의 톱 배우로 알려져 있다. 팜므파탈과 결함 있는 인물을 연기하는 데 탁월하며, 화려한 사생활과 끊이지 않는 열애설로도 유명하다. 작품은 흥행이나 보수가 아닌 오직 흥미로 고른다.</p>
+        <div class="corp-biz">
+          <div><b>국적 · 거주</b><span>미국인 · 인간계 신분상 27세</span><span>캘리포니아주 베벌리힐스</span></div>
+          <div><b>평판</b><span>레드카펫의 여왕</span><span>현세대 최고의 팜므파탈</span></div>
+        </div>
+        <div class="mood"><span>능글맞음</span><span>자유분방</span><span>쾌락주의</span><span>매혹</span></div>
+        <div class="quote">“글쎄요. 그 사람이 저를 사랑하는 것까지 제가 책임져야 하나요?”<small>열애설에 대한 단골 대답</small></div>
+      </div>` },
+    { en:'CHARACTER', t:'인물', html:`
+      <ul class="traits">
+        <li>능글맞고 자유분방한 쾌락주의자. 신과 인간, 성별을 가리지 않고 흥미가 생긴 상대에게 먼저 다가가지만, 명백한 거절까지 무시하지는 않는다.</li>
+        <li>자존감이 높고 타인의 평가에 연연하지 않는다. 사랑받는 것은 좋아하지만, 소유당하는 것은 질색한다.</li>
+        <li>웬만한 일은 웃어넘기지만, 보호하기로 한 존재가 위협받는 순간 태도가 완전히 달라진다.</li>
+        <li>라의 오랜 친우. 그를 존중하되 어려워하지 않으며, 대만찬의 질서보다 사교와 오락에 관심이 많다.</li>
+        <li>인간을 열등하게 여기지 않고, 짧은 생을 열렬히 사는 인간들에게 깊은 흥미를 느낀다. 이 때문에 라와 종종 의견이 부딪힌다.</li>
+      </ul>` },
+    { en:'DIVINE POWERS', t:'권능', html:`
+      <div class="pw">
+        <div><span class="n">I</span><b>성역 <span style="font-size:13px;color:var(--mute);font-weight:400;margin-left:6px">聖域</span></b><p>자신을 중심으로 신성한 결계를 펼쳐, 안의 존재를 외부의 공격과 권능으로부터 보호한다. 특정 대상에게 개별 보호막을 씌울 수 있으며, 출입 권한은 바스테트가 정한다.</p></div>
+        <div><span class="n">II</span><b>신묘 <span style="font-size:13px;color:var(--mute);font-weight:400;margin-left:6px">神猫</span></b><p>몸의 전부 또는 일부를 고양이의 형상으로 바꾼다. 인간의 모습에서도 고양잇과의 감각과 민첩성을 발휘하며, 완전히 변신하면 청록색 눈의 흰 고양이가 된다.</p></div>
+      </div>` },
+    { en:'LIMITATIONS', t:'권능의 한계', html:`
+      <ul class="lim">
+        <li>성역의 범위가 넓어지거나 보호할 대상이 많아질수록 방어력이 약해진다.</li>
+        <li>성역은 일정 수준 이상의 공격을 받으면 파괴될 수 있다.</li>
+      </ul>` },
+  ],
+  /* 아포피스 */
+  [
+    { en:'HUMAN IDENTITY', t:'인간계의 얼굴', html:`
+      <div class="corp">
+        <div class="corp-name">AZAR NASSER</div>
+        <div class="corp-kr">아자르 나세르 · 박물관 관장 겸 문화재 기업 CEO</div>
+        <p class="corp-desc">인간계에서는 이집트의 유서 깊은 박물관을 이끄는 관장이자, 문화재 관련 기업의 수장으로 알려져 있다. 고대 유물과 역사에 대한 방대한 지식 덕분에 인간 사회에 자연스럽게 녹아들었고, 아무도 그의 정체를 의심하지 않는다.</p>
+        <div class="corp-biz">
+          <div><b>국적 · 신분</b><span>이집트인 · 인간계 신분상 35세</span><span>박물관 관장 · 문화재 기업 CEO</span></div>
+          <div><b>평판</b><span>고대사의 권위자</span><span>속을 알 수 없는 관장</span></div>
+        </div>
+        <div class="mood"><span>느긋함</span><span>능글맞음</span><span>오만</span><span>관조</span><span>무자비</span></div>
+      </div>` },
+    { en:'CHARACTER', t:'인물', html:`
+      <ul class="traits">
+        <li>느긋하고 여유로우며, 웬만한 일에는 동요하지 않는다.</li>
+        <li>능글맞고 짓궂다. 상대의 반응을 살피며 즐기는 것을 좋아한다.</li>
+        <li>자존심이 강하고 오만한 구석이 있다. 쉽게 마음을 열지 않으며, 자신이 정한 선을 넘는 것을 싫어한다.</li>
+        <li>오래 살아온 존재답게 인간의 감정과 행동을 흥미롭게 관찰한다. 인간들의 욕망과 권력 다툼은 그에게 좋은 구경거리다.</li>
+        <li>평소에는 느긋하지만, 필요할 때는 냉정하고 무자비할 만큼 단호하다.</li>
+      </ul>` },
+    { en:'DIVINE POWERS', t:'권능', html:`
+      <div class="pw">
+        <div><span class="n">I</span><b>혼돈의 잠식</b><p>머무는 공간의 질서와 법칙을 서서히 무너뜨린다. 방향과 거리, 시간의 흐름마저 뒤틀어, 영역 안에서는 기존의 규칙이 더 이상 절대적인 기준이 되지 못한다.</p></div>
+        <div><span class="n">II</span><b>태양의 포식</b><p>태양의 빛을 삼키고 주변을 영원한 밤에 가까운 어둠으로 물들인다. 빛을 흡수할수록 강해지며, 태양의 권능을 지닌 존재에게는 더욱 위협적으로 작용한다.</p></div>
+        <div><span class="n">III</span><b>무한한 허물</b><p>육체를 허물처럼 벗어던지고 새로운 형상을 취한다. 육체가 손상되어도 본질이 남아 있다면 재구성할 수 있으며, 인간의 모습부터 거대한 태초의 뱀까지 자유롭게 변모한다.</p></div>
+        <div><span class="n">IV</span><b>심연의 포효</b><p>아포피스의 목소리가 울려 퍼지는 순간, 주변의 생명체와 공간에 원초적인 공포와 혼란이 퍼진다. 정신이 약한 존재는 방향 감각과 판단력을 잃으며, 신격을 지닌 존재에게도 강한 압박을 가한다.</p></div>
+      </div>` },
+    { en:'LIMITATIONS', t:'권능의 한계', html:`
+      <ul class="lim">
+        <li>권능은 대상의 의지를 직접 지배하지 않으며, 상대의 행동과 반응은 해당 캐릭터가 결정한다.</li>
+      </ul>` },
+  ]
+];
+
+const gods = [
+  ['오시리스','OSIRIS','저승, 부활, 사후세계','지팡이, 도리깨'],
+  ['세트','SET','혼돈, 사막, 폭풍','샤 (세트 동물)', 'closed'],
+  ['호루스','HORUS','하늘, 왕권, 수호','매, 호루스의 눈', 'closed'],
+  ['토트','THOTH','지혜, 지식, 문자, 달','따오기'],
+  ['소베크','SOBEK','나일강, 물, 힘, 풍요','악어'],
+  ['콘수','KHONSU','달, 시간, 치유','초승달'],
+  ['아문','AMUN','창조, 바람, 보이지 않는 것','숫양'],
+  ['프타','PTAH','창조, 건축, 공예','제드 기둥'],
+  ['네페르툼','NEFERTUM','향기, 연꽃, 치유','푸른 연꽃'],
+  ['몬투','MONTU','전쟁, 용맹, 승리','매, 황소'],
+  ['이시스','ISIS','마법, 모성, 치유','왕좌', 'closed'],
+  ['네프티스','NEPHTHYS','애도, 장례, 망자의 보호','솔개'],
+  ['하토르','HATHOR','사랑, 미, 음악, 춤','암소'],
+  ['마아트','MAAT','진실, 정의, 질서, 균형','타조 깃털'],
+  ['누트','NUT','하늘, 별, 천체','별이 수놓인 하늘', 'closed'],
+  ['무트','MUT','모성, 왕권, 보호','독수리'],
+  ['네이트','NEITH','창조, 전쟁, 사냥, 직조','활과 화살'],
+  ['셀케트','SERKET','독, 해독, 치유, 보호','전갈'],
+  ['세샤트','SESHAT','기록, 문자, 측량','일곱 갈래 문양', 'closed'],
+  ['소프데트','SOPDET','시리우스, 새해, 나일강 범람','별'],
+  ['세크메트','SEKHMET','전쟁, 파괴, 역병, 치유','사자, 태양 원반'],
+  ['게브','GEB','대지, 지진, 식물','거위'],
+  ['케프리','KHEPRI','아침 태양, 재생, 변화','스카라베'],
+  ['와제트','WADJET','하이집트 수호, 왕권, 보호','코브라, 파피루스'],
+  ['크눔','KHNUM','창조, 도예, 생명의 근원','도공의 물레, 숫양'],
+  ['케크','KEK','태초의 어둠, 여명 이전의 밤','개구리, 흑요석', 'closed'],
+  ['슈','SHU','공기, 바람, 빛','타조 깃털'],
+  ['테프누트','TEFNUT','습기, 비, 이슬','암사자'],
+  ['타웨레트','TAWERET','출산, 다산, 가정 수호','하마'],
+  ['메레트세게르','MERETSEGER','침묵, 묘지 수호, 응보','코브라, 산봉우리']
+];
+
+const floors = [
+  ['B1','지하 1층 · 서비스 및 보안 구역',
+   ['와인 저장고','식자재 창고','세탁실','사용인 휴게실','*서비스 복도','기계실','보안실','사용인 숙소','사용인 승강기'],
+   '온도 조절 와인 셀러, 식자재 냉장고, 린넨 보관실, 세탁 및 다림질 공간, 사용인 식당과 휴게실, 사용인 숙소(B01 · B02), 전력·급수 설비실이 위치한다. 보안실은 출입 기록과 공용 구역을 관리한다. 귀빈의 사적 공간에는 감시 카메라가 없다. 사용인 통로는 주방과 객실층으로 연결된다.'],
+  ['1F','1층 · 공식 사교 공간',
+   ['응접실 / 라운지','현관 / 접수','도서관','정찬실','*중앙 아트리움','대연회장','주방 / 바','정원 테라스','음악실'],
+   '황금빛 기둥과 검은 대리석 바닥의 중앙 아트리움에서 양쪽 날개로 이동한다. 대연회장에는 무도 공간, 연주 무대, 발코니가 있다. 정찬실은 공식 만찬용이며 별도의 소규모 식당도 마련된다. 바와 라운지는 자유 교류, 도서관은 독서와 조용한 대화, 음악실은 피아노와 실내 공연에 적합하다. 주방에는 조리실과 배식실이 분리되어 있다.'],
+  ['2F','2층 · 귀빈 객실 및 휴식 공간',
+   ['서익 객실','중앙 갤러리','동익 객실','서익 라운지','*중앙 계단','동익 라운지','의무실','린넨실','공용 테라스'],
+   '일반 신과 인간 초청객에게 개별 객실을 배정한다. 서익 W201~, 동익 E201~ 순으로 번호가 매겨진다. 각 객실은 침실, 욕실, 옷장, 책상, 소형 응접 공간을 갖춘다. 객실 위치는 개장 전 배정한다. 공용 라운지에는 소파와 음료 시설이 있고, 의무실에는 기본적인 응급처치 설비가 있다.'],
+  ['3F','3층 · 주최자 및 회의 공간',
+   ['아누비스 객실','라의 집무실','바스테트 객실','아포피스 객실','*상층 회랑','회의실','자료실','라의 사적 객실','반신 객실 (끝방)'],
+   '라의 집무실과 사적 거처, 주최자 측 세 신의 객실, 비공개 회의실 및 기록 보관실이 있다. 회랑의 가장 끝 방은 반신의 객실이다. 주최자 측의 눈이 늘 닿는 곳에 두기 위한, 감찰을 위한 배치다. 회의실은 규율 위반과 사건에 대한 논의 장소다. 사적 객실과 자료실은 허락 없이 출입할 수 없다. 일반 참가자는 초대 또는 공식 호출을 통해 방문할 수 있다.'],
+  ['GARDEN','외부 정원 · 사유지 내부',
+   ['장미 정원','분수 광장','온실','수영장','*본관','회랑','연못','강변 산책로','전망 정자'],
+   '야외 수영장과 탈의실, 온실, 장미 정원, 분수, 연못, 그늘진 회랑, 강변 전망 정자가 있다. 정원과 강변 산책로는 궁전 경계 안에서 이용 가능하다. 정문과 사유지 경계 밖으로 나가는 것은 14일간 금지된다. 사용인 숙소는 지하 1층 서비스 구역에 마련된다.']
+];
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/'/g,'%27').replace(/"/g,'%22');
+function ph(url, glyph, label){
+  return `<div class="ph${url?' has-img':''}"${url?` style="background-image:url('${esc(url)}')"`:''}><span class="glyph">${glyph}</span><span class="lbl">${label}</span></div>`;
+}
+
+/* ── 날개 달린 태양 (SVG로 직접 그림) ── */
+let wsunId = 0;
+function wingedSun(){
+  const id = 'ws' + (wsunId++);
+  let f = '';
+  const N = 22;
+  const fills = [`url(#${id}c)`, `url(#${id}b)`, `url(#${id}a)`];
+  for (const s of [-1, 1]) {
+    for (const tier of [2, 1, 0]) {
+      for (let j = 0; j < N; j++) {
+        const t = j / (N - 1);
+        const x = 300 + s * (36 + j * 11.2);
+        const top = 60 - 24 * Math.pow(t, 1.7);
+        const len = tier === 2 ? 50 - 22 * t : tier === 1 ? 26 - 9 * t : 13 - 4 * t;
+        const yo = tier === 2 ? 15 : tier === 1 ? 6 : 0;
+        const w = 10.4, rot = s * t * 16;
+        f += `<path d="M${(x - w/2).toFixed(1)},${(top + yo).toFixed(1)} v${len.toFixed(1)} q${w/2},6 ${w},0 v${(-len).toFixed(1)} z" fill="${fills[tier]}" stroke="#3a2a10" stroke-width=".6" transform="rotate(${rot.toFixed(1)} ${x.toFixed(1)} ${top.toFixed(1)})"/>`;
+      }
+    }
+    const tipX = 300 + s * (36 + 21 * 11.2);
+    f += `<path d="M${300 + s*30},62 Q${300 + s*150},58 ${tipX},${36}" fill="none" stroke="url(#${id}a)" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  const cobra = x => `<g transform="translate(${x},58)"><path d="M0,34 C-9,26 -9,10 0,0 C9,10 9,26 0,34 Z" fill="url(#${id}a)" stroke="#3a2a10" stroke-width=".7"/><path d="M0,16 v12" stroke="#1a3b78" stroke-width="2.4"/><path d="M0,34 q9,8 1,16 q-7,6 2,12" fill="none" stroke="url(#${id}a)" stroke-width="3" stroke-linecap="round"/></g>`;
+  return `<svg viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".45" stop-color="#d4ad62"/><stop offset="1" stop-color="#7a5a24"/></linearGradient>
+      <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bd72"/><stop offset="1" stop-color="#6e5226"/></linearGradient>
+      <linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e5797"/><stop offset="1" stop-color="#0f2248"/></linearGradient>
+      <radialGradient id="${id}s" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff4d2"/><stop offset=".5" stop-color="#e0b25a"/><stop offset="1" stop-color="#a8432f"/></radialGradient>
+    </defs>
+    ${f}
+    ${cobra(270)}${cobra(330)}
+    <circle cx="300" cy="56" r="30" fill="url(#${id}s)" stroke="#f3dfae" stroke-width="1.5"/>
+    <circle cx="300" cy="56" r="36" fill="none" stroke="#d4ad62" stroke-width=".8" stroke-dasharray="2 4"/>
+  </svg>`;
+}
+$$('[data-wsun]').forEach(el => el.innerHTML = wingedSun());
+
+/* 모서리 장식 */
+const corner = '<svg viewBox="0 0 26 26"><path d="M1 25V8L8 1h17" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 25V10l5-5h15" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/><rect x="2.5" y="2.5" width="5" height="5" transform="rotate(45 5 5)" fill="currentColor"/></svg>';
+function addCorners(root){ (root||document).querySelectorAll('.frame').forEach(fr => { if(fr.querySelector(':scope>.cn')) return; ['tl','tr','bl','br'].forEach(c => fr.insertAdjacentHTML('afterbegin', `<span class="cn ${c}">${corner}</span>`)); }); }
+
+/* 상형문자 기둥 */
+const col = '𓇳𓂀𓋹𓆄𓊹𓈌𓏞𓆣𓁹𓃭𓅃𓋴𓊪𓏏𓇋𓆑𓂋𓈖'.repeat(6);
+$$('.pillar div').forEach(d => d.textContent = col + col);
+
+/* 고정 이미지 자리 */
+$$('[data-img]').forEach(el => { const u = IMG[el.dataset.img]; if(u){ el.style.backgroundImage = `url('${esc(u)}')`; el.classList.add('has-img'); } });
+
+/* 신격 리스트 */
+$('#godList').innerHTML = gods.map((g,i) => `
+  <div class="row rv${g[4]==='closed'?' closed':''}"${g[4]==='closed'?'':''}><span class="n">${String(i+5).padStart(2,'0')}</span>
+    <span class="nm"><b>${g[0]}${g[4]==='closed'?'<em class="cl">사전 마감</em>':''}</b><small>${g[1]}</small></span>
+    <span class="dm">${g[2]}</span><span class="sy">${g[3]}</span></div>`).join('');
+
+/* 운영진 */
+$('#hostList').innerHTML =
+  `<div class="hsel" role="tablist" aria-label="운영진 선택">${hosts.map((h,i)=>`
+    <button class="hb" role="tab" data-h="${i}" aria-selected="${i===0}">
+      <span class="th"${IMG.hosts[i]?` style="background-image:url('${esc(IMG.hosts[i])}')"`:''}></span>
+      <span><b>${h[1]}</b><small>${h[2]}</small></span>
+    </button>`).join('')}</div>` +
+  hosts.map((h,i) => {
+    const secs = SECTIONS[i] || [];
+    return `
+  <article class="host${i===0?' on':''}" data-h="${i}">
+    <aside class="aside">
+      <div class="portrait"><div class="frame tilt" style="padding:12px"><div class="pstack">${ph(IMG.hosts[i],'𓋹','PORTRAIT · 3:4')}${IMG.hostsHuman[i]?ph(IMG.hostsHuman[i],'𓋹','HUMAN · 3:4'):''}</div><div class="collar" style="margin:12px -12px -12px"></div></div></div>
+      ${IMG.hostsHuman[i]?`<div class="ptog" role="group" aria-label="모습 전환"><button aria-pressed="true" data-look="god">신의 모습</button><button aria-pressed="false" data-look="human">인간계 모습</button></div>`:''}
+      <div class="plate${HUMAN_NAMES[i]?'':' solo'}">
+        <div class="seal">${HOST_GLYPHS[i]}</div>
+        <div class="pn foil">${h[1]}</div>
+        <div class="pe">${h[2]}</div>
+        ${HUMAN_NAMES[i]?`<div class="pdiv"><i></i></div><div class="hrow"><small>HUMAN</small><b>${HUMAN_NAMES[i][0]}</b><span>${HUMAN_NAMES[i][1]}</span></div>`:''}
+      </div>
+    </aside>
+    <div class="hmain">
+      <div class="k">${String(i+1).padStart(2,'0')} · ${h[0]}</div>
+      ${HOST_EPITHETS[i]?`<div class="epi foil">${HOST_EPITHETS[i]}</div>`:''}
+      <div class="role">${h[3]}</div>
+      <p class="desc">${h[4]}</p>
+      <dl><dt>DOMAIN</dt><dd>${h[5]}</dd><dt>SYMBOL</dt><dd>${h[6]}</dd></dl>
+      ${secs.length>1?`<div class="secnav">${secs.map((x,j)=>`<button data-sec="h${i}s${j}">${x.t}</button>`).join('')}</div>`:''}
+      ${secs.length? secs.map((x,j)=>`
+        <section class="sec" id="h${i}s${j}">
+          <div class="sec-h"><span class="no">${String(j+1).padStart(2,'0')}</span><h4>${x.t}</h4><small>${x.en}</small></div>
+          ${x.html}
+        </section>`).join('') : `<div class="hempty">상세 설정이 곧 추가됩니다.</div>`}
+    </div>
+  </article>`;}).join('');
+$$('#hostList .hb').forEach(b => b.onclick = () => {
+  $$('#hostList .hb').forEach(x => x.setAttribute('aria-selected', x===b));
+  $$('#hostList .host').forEach(a => a.classList.toggle('on', a.dataset.h===b.dataset.h));
+  const top = $('#hostList').getBoundingClientRect().top + scrollY - 170;
+  if(scrollY > top) window.scrollTo({top, behavior:'smooth'});
+});
+$$('.ptog').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  g.closest('.aside').querySelector('.pstack').classList.toggle('alt', b.dataset.look==='human');
+}));
+$$('[data-sec]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.sec); t && t.scrollIntoView({behavior:'smooth'}); });
+
+
+/* 아케트 층 */
+$('#floorTabs').innerHTML = floors.map((f,i)=>`<button class="fl" role="tab" data-f="${i}" aria-selected="${i===0}">${f[0]}</button>`).join('');
+$('#floorPanes').innerHTML = floors.map((f,i)=>`
+  <div class="fpane${i===0?' on':''}" data-f="${i}">
+    <div class="frame" style="padding:12px">${ph(IMG.floors[i],'𓈌','IMAGE · 4:3')}</div>
+    <div><div class="lv foil">${f[0]}</div><h3>${f[1]}</h3><p>${f[3]}</p>
+      <div class="plan">${f[2].map(r=>r[0]==='*'?`<span class="hall">${r.slice(1)}</span>`:`<span>${r}</span>`).join('')}</div></div>
+  </div>`).join('');
+$$('.fl').forEach(b => b.onclick = () => {
+  $$('.fl').forEach(x => x.setAttribute('aria-selected', x===b));
+  $$('.fpane').forEach(p => p.classList.toggle('on', p.dataset.f===b.dataset.f));
+});
+
+addCorners();
+
+/* 초상 3D 기울기 */
+$$('.tilt').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+  });
+  el.addEventListener('mouseleave', () => el.style.transform = '');
+});
+
+/* 스크롤 등장 */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12}) : null;
+$$('.rv').forEach((el,i) => { el.style.transitionDelay = ((i%4)*80)+'ms'; io ? io.observe(el) : el.classList.add('in'); });
+
+/* 메인 탭 전환 */
+const ids = $$('.panel').map(p => p.id);
+let first = true;
+function show(id, push){
+  if(!ids.includes(id)) id = 'home';
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id===id));
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab===id));
+  const a = $(`.tab[data-tab="${id}"]`); if(a && a.scrollIntoView) a.scrollIntoView({inline:'center',block:'nearest'});
+  if(push){ try{ history.pushState(null,'','#'+id); }catch(e){} }
+  if(!first){ const fl = $('#flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); }
+  first = false;
+  window.scrollTo(0,0);
+}
+$$('.tab').forEach(t => t.onclick = () => show(t.dataset.tab, true));
+$$('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go, true));
+window.addEventListener('popstate', () => { try{ show(location.hash.slice(1)); }catch(e){} });
+let startHash = ''; try{ startHash = location.hash.slice(1); }catch(e){}
+show(startHash);
+
+/* 금가루 */
+(function(){
+  const c = $('#dust'), ctx = c.getContext('2d');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let W, H, P = [];
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function size(){ W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; c.style.width = W+'px'; c.style.height = H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener('resize', size);
+  const n = Math.round(Math.min(90, W/14));
+  for(let i=0;i<n;i++) P.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.6+.3, vy:-(Math.random()*.25+.05), vx:(Math.random()-.5)*.15, p:Math.random()*6.28, s:Math.random()*.02+.006});
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    for(const d of P){
+      d.x += d.vx; d.y += d.vy; d.p += d.s;
+      if(d.y < -10){ d.y = H+10; d.x = Math.random()*W; }
+      const a = .25 + .55*Math.abs(Math.sin(d.p));
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.283);
+      ctx.fillStyle = `rgba(243,215,150,${a})`; ctx.shadowColor = 'rgba(212,173,98,.9)'; ctx.shadowBlur = 8; ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* 신청 양식 */
+let kind = '신';
+function template(){
+  const k = kind;
+  $('#kindLabel').textContent = k;
+  const divine = (k==='신' || k==='반신');
+  const L = [
+    '《THE LAND OF GODS》 신청서', '',
+    '[뒷주 출생 연도]',
+    '[다중 운영 여부] (이미 신청한 다른 캐릭터가 있다면 이름과 분류를 적어 주세요)',
+    ...(k==='반신' ? [] : ['[사전 참가 희망 여부] (2026년 12월 사전 활동부터 참여 · 정원 15명 중 잔여 5명)']), '',
+    `[분류] ${k}`,
+    ...(k==='신' ? ['[신명]'] : []),
+    divine ? '[인간계 이름]' : '[이름]',
+    '[성별]',
+    divine ? '[나이] (인간계 신분상 나이)' : '[나이]',
+    divine ? '[국적] (인간계 위장 신분)' : '[국적]',
+    k==='궁전 사용인' ? '[희망 직책]' : divine ? '[직업] (인간계 위장 신분)' : '[직업]',
+    ...(divine ? ['[외형 사진 · 인간 모습] (이미지로 첨부)', '[외형 사진 · 신격 모습] (이미지로 첨부)', '[인간 모습 프롬프트] (신원 확인증 제작용 · 별도의 용도로 사용하지 않음)'] : ['[외형 사진] (이미지로 첨부)', '[프롬프트] (신원 확인증 제작용 · 별도의 용도로 사용하지 않음)']),
+    '[성격]',
+    '[개인 서사]',
+    ...(k==='신' ? ['[상징 및 권능]'] : k==='반신' ? ['[신족 부모] (공란 제출 가능 · 운영진과 협의 후 작성)', '[초대를 받아들인 이유] (공란 제출 가능 · 운영진과 협의 후 작성)', '[혈통 및 권능]'] : []),
+    '[규칙 숙지 여부]', ''
+  ];
+  $('#form').value = L.join('\n');
+}
+$$('.role').forEach(r => r.onclick = () => {
+  kind = r.dataset.kind;
+  const sp = $('#staffPos');
+  const dn = $('#demiNote'); if(dn){ const on2 = kind==='반신'; dn.style.display = on2 ? '' : 'none'; if(on2){ dn.style.animation='none'; void dn.offsetWidth; dn.style.animation='rise .6s ease both'; } }
+  if(sp){ const on = kind==='궁전 사용인'; sp.style.display = on ? '' : 'none'; if(on){ sp.style.animation='none'; void sp.offsetWidth; sp.style.animation='rise .6s ease both'; } }
+  $$('.role').forEach(x => x.setAttribute('aria-pressed', x===r));
+  template();
+});
+$('.role').setAttribute('aria-pressed', true);
+template();
+$('#copyBtn').onclick = async () => {
+  const t = $('#form'), s = $('#status');
+  try { await navigator.clipboard.writeText(t.value); s.textContent = '복사되었습니다.'; }
+  catch(e){ t.select(); s.textContent = document.execCommand('copy') ? '복사되었습니다.' : '선택된 양식을 직접 복사해 주세요.'; }
+  setTimeout(() => s.textContent = '', 2500);
+};
+</script>
+</body>
+</html>
