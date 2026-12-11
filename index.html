@@ -531,6 +531,57 @@ footer .wsun{width:220px;margin:50px auto 14px;opacity:.85}
   .cartouche{padding:6px 34px 6px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.role .race{display:inline-block;align-self:center;width:max-content;margin:14px 0 -6px;font-size:11.5px;letter-spacing:2px;color:#9fe6dd;border:1px solid #7fd6cc66;background:#7fd6cc12;padding:2px 10px;border-radius:12px}
+.pos.closed{opacity:.5;border-style:dashed}.pos.closed:hover{border-color:var(--line)}
+.pos b em.cl{background:#d9745f;color:#1a0b07}
+
+.bond{position:relative;border:1px solid var(--line);background:linear-gradient(170deg,#17110a,#0b0907 70%);padding:54px 46px 44px;margin-top:46px}
+.bond:first-of-type{margin-top:0}
+.bond:before{content:'';position:absolute;inset:8px;border:1px solid #c9a35c1f;pointer-events:none}
+.bond-no{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font:600 11px 'Cinzel',serif;letter-spacing:5px;color:#1a1309;background:var(--foil);padding:4px 16px}
+.bond-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px}
+.bp{text-align:center}
+.bimg{width:150px;height:150px;margin:0 auto;border-radius:50%;background:#120e09 center 18%/cover;box-shadow:0 0 0 3px #0b0907,0 0 0 4.5px #c9a35c,0 14px 34px #000c}
+.bp b{display:block;margin-top:20px;font-size:24px;color:var(--gold-l);letter-spacing:3px}
+.bp em{display:block;font:normal 400 11px 'Cinzel',serif;letter-spacing:5px;color:#c4a467;margin-top:4px}
+.bp small{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.bx{display:flex;flex-direction:column;align-items:center;gap:8px}
+.bx i{width:1px;height:40px;background:linear-gradient(#c9a35c00,#c9a35c,#c9a35c00)}
+.bx span{font:400 30px 'Cinzel',serif;color:#d4b06a}
+.bond.teal .bx span{color:#7fd6cc}.bond.ember .bx span{color:#e48d7a}
+.bond-kw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px}
+.bond-kw span{font-size:13px;padding:4px 14px;border-radius:20px;border:1px solid #c9a35c55;color:#e9dcc0;background:#c9a35c10}
+.bond.teal .bond-kw span{border-color:#7fd6cc55;color:#bff0ea;background:#7fd6cc10}
+.bond.ember .bond-kw span{border-color:#e48d7a55;color:#f5c2b5;background:#e48d7a10}
+.bond-line{text-align:center;margin:22px auto 0;max-width:620px;font-size:17px;line-height:1.8;color:#f0e3c6;font-style:italic;word-break:keep-all}
+.bond-body{margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
+.bond-h{display:flex;align-items:baseline;gap:12px;font-size:17px;color:var(--gold-l);margin-bottom:16px}
+.bond-h span{font:400 11px 'Cinzel',serif;letter-spacing:5px;color:#c4a467}
+.bond-story p{font-size:15px;line-height:2;color:#d8ccb2;margin:0 0 14px;word-break:keep-all}
+.bond-story p.ph{color:var(--mute);text-align:center;font-size:14px;padding:22px 0;border:1px dashed var(--line);margin:0}
+@media(max-width:640px){.bond{padding:46px 20px 34px}.bond-top{gap:8px}.bimg{width:96px;height:96px}.bp b{font-size:19px;margin-top:14px}.bx i{height:24px}.bx span{font-size:22px}}
+
+.bond-story .lead{font-size:16.5px;line-height:2.05;color:#f0e3c6;text-align:center;margin:6px 0 30px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 30px}
+.side{border:1px solid var(--line);background:#0e0b08;padding:20px 22px}
+.side small{display:block;font:400 10.5px 'Cinzel',serif;letter-spacing:4px}
+.side.ap small{color:#e48d7a}.side.ra small{color:#e9c36a}
+.side b{display:block;margin-top:8px;font-size:17px;color:var(--gold-l)}
+.side span{display:block;margin-top:8px;font-size:14px;line-height:1.85;color:#cbbfa5;word-break:keep-all}
+.side em{font-style:normal;color:#f3dfae}
+.dlg{margin:28px 0;padding:6px 0;border-left:1px solid #c9a35c44}
+.dlg p{display:grid;grid-template-columns:78px 1fr;gap:10px;margin:0;padding:7px 0 7px 18px;font-size:15px;line-height:1.75}
+.dlg b{font-size:13px;letter-spacing:1px;padding-top:2px}
+.dlg .ap b{color:#e48d7a}.dlg .ra b{color:#e9c36a}
+.dlg span{color:#efe3c8;word-break:keep-all}
+.tsep{display:flex;align-items:center;gap:16px;margin:34px 0;color:var(--mute);font-size:13px;letter-spacing:3px}
+.tsep i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a35c66,transparent)}
+.coda{text-align:center;margin-top:34px!important;padding-top:28px;border-top:1px solid var(--line);font-size:17px!important;color:#f3dfae!important;line-height:1.9!important}
+@media(max-width:640px){.sides{grid-template-columns:1fr}.dlg p{grid-template-columns:62px 1fr;padding-left:12px;font-size:14px}}
+.bond-story p.after{text-align:center;color:var(--mute);font-style:italic;font-size:14px;margin:-6px 0 0}
+.side.an small{color:#c9b6ff}.side.bs small{color:#7fd6cc}
+.dlg .an b{color:#c9b6ff}.dlg .bs b{color:#7fd6cc}
+.bond-story p.ifp{font-size:14.5px;line-height:1.95;color:#bfb39a;font-style:italic;text-align:center;max-width:680px;margin:0 auto 4px}
 </style>
 </head>
 <body>
@@ -546,6 +597,7 @@ footer .wsun{width:220px;margin:50px auto 14px;opacity:.85}
     <button class="tab" role="tab" data-tab="schedule"><span class="medal"><svg class="hg" viewBox="49 -1039 1081 1081" aria-hidden="true"><path transform="scale(1,-1)" d="M1074 166 1027 177Q1037 198 1049.5 232.5Q1062 267 1071.5 304.0Q1081 341 1081 368Q1081 417 1054.0 444.5Q1027 472 984.0 484.5Q941 497 892.5 500.0Q844 503 801 503Q794 469 763.5 443.5Q733 418 692 401H691L432 349Q358 334 290.0 308.0Q222 282 175 232Q170 227 165.5 222.0Q161 217 156 213L130 229Q134 246 157.5 279.5Q181 313 218 349H213Q189 349 160.0 347.0Q131 345 108.0 343.5Q85 342 78 341L69 368L207 453Q161 464 118.0 481.5Q75 499 49 522Q75 545 118.0 562.5Q161 580 207 591L69 676L78 703Q85 703 108.0 701.0Q131 699 160.0 697.0Q189 695 213 695H218Q181 731 157.5 764.5Q134 798 130 815L156 831Q161 827 165.5 822.0Q170 817 175 812Q222 763 290.0 736.5Q358 710 432 695L691 642L692 643Q730 628 759.0 605.0Q788 582 798 551H829Q943 551 1008.5 526.5Q1074 502 1102.0 461.0Q1130 420 1130 368Q1130 339 1120.5 302.0Q1111 265 1098.0 228.5Q1085 192 1074 166ZM632 556Q637 575 648.0 591.5Q659 608 675 625L428 675Q378 686 325.5 703.0Q273 720 228.0 746.0Q183 772 155 808L152 806Q161 785 190.5 750.0Q220 715 261.5 680.5Q303 646 347 624Q400 598 471.0 584.0Q542 570 632 556ZM234 598Q260 603 283.0 607.0Q306 611 325 613Q303 625 280.5 641.5Q258 658 238 676Q233 675 226.5 675.0Q220 675 213 675Q189 675 163.0 677.5Q137 680 116.5 683.0Q96 686 89 686L93 684ZM1063 188Q1073 213 1084.0 244.5Q1095 276 1103.0 309.0Q1111 342 1111 368Q1111 416 1085.0 453.5Q1059 491 997.5 512.0Q936 533 829 533Q822 533 813.0 533.0Q804 533 783 532Q779 562 755.0 584.0Q731 606 696 620Q673 595 660.0 573.0Q647 551 647 522Q647 494 660.0 471.5Q673 449 696 424Q734 440 758.5 464.5Q783 489 783 521Q836 521 891.5 517.0Q947 513 994.5 498.5Q1042 484 1071.5 453.0Q1101 422 1101 368Q1101 344 1093.0 310.0Q1085 276 1073.5 243.5Q1062 211 1052 190ZM360 447Q413 469 479.5 481.5Q546 494 628 507Q627 511 627.0 514.5Q627 518 627 522Q627 526 627.0 529.5Q627 533 628 537Q546 550 479.5 562.5Q413 575 360 597V596Q343 596 307.0 591.5Q271 587 228.0 578.0Q185 569 145.0 555.0Q105 541 79 522Q105 503 145.0 489.0Q185 475 228.0 466.0Q271 457 307.0 452.5Q343 448 360 448ZM155 236Q183 272 228.0 298.0Q273 324 325.5 341.5Q378 359 428 369L675 418Q659 436 648.0 452.5Q637 469 632 487Q542 473 471.0 459.5Q400 446 347 420Q303 399 261.5 364.0Q220 329 190.5 294.5Q161 260 152 238ZM87 361 92 362Q109 364 145.5 366.5Q182 369 213 369Q220 369 226.5 369.0Q233 369 238 368Q281 406 325 431Q306 433 283.0 436.5Q260 440 234 446Z"/></svg></span><span class="lb">일정</span></button>
     <button class="tab" role="tab" data-tab="gods"><span class="medal"><svg class="hg" viewBox="-272 -916 1130 1130" aria-hidden="true"><path transform="scale(1,-1)" d="M460 -214V604Q417 621 353.5 635.5Q290 650 216 650Q165 650 122.0 644.5Q79 639 49 633V884Q79 877 122.0 872.0Q165 867 216 867Q293 867 358.5 883.0Q424 899 467 916H538V-214ZM480 -194H519V896H480ZM460 625V892Q417 876 353.5 862.0Q290 848 216 848Q169 848 131.5 852.0Q94 856 68 860V657Q94 662 131.0 665.5Q168 669 216 669Q290 669 353.5 655.0Q417 641 460 625Z"/></svg></span><span class="lb">신격</span></button>
     <button class="tab" role="tab" data-tab="hosts"><span class="medal"><svg class="hg" viewBox="-239 -1005 1035 1035" aria-hidden="true"><path transform="scale(1,-1)" d="M212 -30 258 404Q208 403 151.5 394.0Q95 385 49 377V488Q72 484 105.0 478.0Q138 472 173.5 467.5Q209 463 240 461Q230 478 211.0 510.0Q192 542 170.0 583.0Q148 624 128.0 668.5Q108 713 95.5 755.5Q83 798 83 833Q83 896 111.0 934.0Q139 972 184.0 988.5Q229 1005 279 1005Q329 1005 373.5 988.5Q418 972 446.5 934.0Q475 896 475 833Q475 798 462.0 755.5Q449 713 429.5 668.5Q410 624 388.0 583.0Q366 542 347.0 510.0Q328 478 317 461Q349 463 384.5 467.5Q420 472 453.0 478.0Q486 484 508 488V376Q461 385 405.0 394.0Q349 403 299 404L345 -30ZM264 460H292Q278 486 258.0 522.5Q238 559 216.5 601.0Q195 643 176.0 685.5Q157 728 145.0 766.5Q133 805 133 833Q133 880 156.5 906.5Q180 933 214.0 944.0Q248 955 279 955Q310 955 343.5 944.0Q377 933 401.0 906.5Q425 880 425 833Q425 803 411.5 761.5Q398 720 377.0 674.5Q356 629 333.0 585.0Q310 541 290 505L305 479Q316 498 334.5 529.5Q353 561 374.0 600.5Q395 640 413.5 682.0Q432 724 443.5 763.0Q455 802 455 833Q455 889 430.0 922.0Q405 955 364.5 970.0Q324 985 279 985Q234 985 194.0 970.0Q154 955 128.5 922.0Q103 889 103 833Q103 797 119.0 749.5Q135 702 158.5 652.5Q182 603 205.5 560.0Q229 517 246.0 489.5Q263 462 264 460ZM279 525Q299 562 321.0 605.0Q343 648 362.0 691.0Q381 734 393.0 771.0Q405 808 405 833Q405 873 384.5 895.0Q364 917 335.0 926.5Q306 936 279 936Q252 936 222.5 926.5Q193 917 172.5 895.0Q152 873 152 833Q152 808 164.0 771.0Q176 734 195.0 691.0Q214 648 236.5 605.0Q259 562 279 525ZM68 400Q90 404 124.5 409.5Q159 415 199.5 419.5Q240 424 278 424Q316 424 356.5 419.5Q397 415 432.0 409.5Q467 404 488 400V464Q472 461 437.0 455.5Q402 450 359.5 445.0Q317 440 278 440Q251 440 212.5 444.0Q174 448 135.5 453.5Q97 459 68 464ZM235 -11H323Q310 90 301.0 195.0Q292 300 279 404Z"/></svg></span><span class="lb">운영진</span></button>
+    <button class="tab" role="tab" data-tab="bonds"><span class="medal"><svg class="hg" viewBox="-300 -1001 1001 1001" aria-hidden="true"><path transform="scale(1,-1)" d="M74 0V24Q95 45 117.5 73.5Q140 102 155.5 133.0Q171 164 171 189Q171 208 164.0 245.5Q157 283 145.5 331.5Q134 380 122 432Q109 489 96.5 543.5Q84 598 76.0 642.0Q68 686 68 710Q68 767 92.0 801.5Q116 836 169 843V882Q169 902 162.5 917.0Q156 932 151 938H100Q91 938 79.0 939.5Q67 941 58.0 948.0Q49 955 49 970Q49 985 58.0 991.5Q67 998 79.0 999.5Q91 1001 100 1001H302Q311 1001 323.0 999.5Q335 998 344.0 991.5Q353 985 353 970Q353 955 344.0 948.0Q335 941 323.0 939.5Q311 938 302 938H250Q246 932 239.0 917.0Q232 902 232 882V843Q286 836 309.5 801.5Q333 767 333 710Q333 686 325.0 642.0Q317 598 305.0 543.5Q293 489 279 432Q267 380 255.5 331.5Q244 283 237.0 245.5Q230 208 230 189Q230 164 246.0 133.0Q262 102 284.5 73.5Q307 45 328 24V0ZM100 958H302Q310 958 321.5 959.5Q333 961 333 970Q333 978 321.5 979.5Q310 981 302 981H100Q91 981 79.5 979.5Q68 978 68 970Q68 961 79.5 959.5Q91 958 100 958ZM188 845Q192 846 201 846Q204 846 207.0 846.0Q210 846 213 845V882Q213 899 218.0 913.5Q223 928 228 938H173Q179 928 183.5 914.0Q188 900 188 882ZM96 20H305Q288 40 266.0 67.0Q244 94 227.5 125.0Q211 156 211 189Q211 214 218.5 254.0Q226 294 238.0 341.5Q250 389 261 437Q270 473 279.0 514.0Q288 555 296.0 593.5Q304 632 309.0 663.0Q314 694 314 710Q314 766 287.5 796.0Q261 826 201 826Q140 826 113.5 796.0Q87 766 87 710Q87 694 92.0 663.0Q97 632 105.5 593.5Q114 555 123.0 514.0Q132 473 141 437Q152 389 163.5 341.5Q175 294 182.5 254.0Q190 214 190 189Q190 156 174.0 125.0Q158 94 136.0 67.0Q114 40 96 20Z"/></svg></span><span class="lb">관계</span></button>
     <button class="tab" role="tab" data-tab="rules"><span class="medal"><svg class="hg" viewBox="-427 -1013 1300 1300" aria-hidden="true"><path transform="scale(1,-1)" d="M49 -287V794Q49 834 54.5 873.0Q60 912 76.5 943.5Q93 975 125.0 994.0Q157 1013 209 1013Q277 1013 312.0 980.0Q347 947 347 888Q347 852 327.5 828.0Q308 804 284.5 790.5Q261 777 247 771Q251 754 262.0 705.5Q273 657 289.0 587.5Q305 518 323.5 437.5Q342 357 361.0 275.0Q380 193 397 119Q306 97 228.5 51.5Q151 6 107 -53V-287ZM68 -267H88V-46Q134 17 209.5 64.5Q285 112 375 134Q371 152 359.5 200.5Q348 249 332.0 318.0Q316 387 297.5 467.0Q279 547 260.5 629.5Q242 712 225 785Q228 786 244.0 792.5Q260 799 279.5 812.0Q299 825 313.0 844.0Q327 863 327 888Q327 935 297.5 964.0Q268 993 209 993Q163 993 135.0 976.0Q107 959 92.5 930.5Q78 902 73.0 866.5Q68 831 68 794Z"/></svg></span><span class="lb">규칙</span></button>
     <button class="tab" role="tab" data-tab="apply"><span class="medal"><svg class="hg" viewBox="-64 -1001 1001 1001" aria-hidden="true"><path transform="scale(1,-1)" d="M49 0V497H146V869Q146 875 153.0 896.0Q160 917 178.0 941.5Q196 966 230.5 983.5Q265 1001 320 1001Q375 1001 409.0 983.5Q443 966 461.5 942.0Q480 918 487.0 897.0Q494 876 494 869V534Q499 541 507 551Q541 591 585.0 621.0Q629 651 668 651H670V728Q667 728 664.0 728.5Q661 729 657 730Q635 737 624.5 751.5Q614 766 603 786Q594 803 591.5 820.5Q589 838 583 855Q579 868 567.0 875.5Q555 883 540 884L537 905Q542 913 556.5 924.0Q571 935 594 935Q613 935 628 926Q636 945 649.0 965.5Q662 986 680 1000Q699 986 712.0 965.5Q725 945 732 926Q747 935 767 935Q790 935 804.5 924.0Q819 913 824 905L820 884Q806 883 794.0 875.5Q782 868 777 855Q771 838 768.5 820.5Q766 803 758 786Q748 767 736.5 752.0Q725 737 703 730Q699 729 696.0 729.0Q693 729 690 728V648Q710 644 719.0 633.0Q728 622 731.0 610.5Q734 599 734 592Q734 576 722.0 560.0Q710 544 690 529V5H670V515Q669 515 667 513Q643 498 616.0 485.0Q589 472 566 462Q544 452 526.0 442.0Q508 432 494 423V413H532Q534 410 535.5 405.0Q537 400 537 394Q537 380 523 361Q538 351 547.0 334.5Q556 318 556 292Q556 270 543.5 248.5Q531 227 510.0 213.0Q489 199 463 199Q438 199 417.0 213.0Q396 227 383.5 248.5Q371 270 371 292Q371 318 380.0 334.5Q389 351 404 361Q397 370 394.0 379.0Q391 388 391 394Q391 400 393.0 405.0Q395 410 396 413H434V851Q434 856 430.0 870.5Q426 885 414.5 901.0Q403 917 380.5 928.5Q358 940 320 940Q282 940 259.5 928.5Q237 917 225.5 901.0Q214 885 210.0 870.5Q206 856 206 851V497H331V0ZM453 463Q458 473 463.0 483.5Q468 494 475 504V869Q475 874 469.5 892.0Q464 910 448.0 930.5Q432 951 401.0 966.0Q370 981 320 981Q270 981 239.0 966.0Q208 951 192.0 930.5Q176 910 170.5 892.0Q165 874 165 869V497H187V851Q187 857 191.0 874.5Q195 892 207.5 912.0Q220 932 247.0 946.0Q274 960 320 960Q366 960 392.5 946.0Q419 932 432.0 912.0Q445 892 449.0 874.5Q453 857 453 851ZM680 870Q686 881 694.0 892.0Q702 903 714 915Q710 930 700.5 946.5Q691 963 680 974Q656 948 646 915Q669 892 680 870ZM680 745Q704 745 718.0 762.0Q732 779 741 795Q750 813 752.0 830.0Q754 847 759 864Q764 879 776.5 888.0Q789 897 802 901Q798 904 791.0 910.0Q784 916 770 916Q743 916 724.5 897.5Q706 879 695.0 857.0Q684 835 680 824Q677 835 666.0 857.0Q655 879 636.5 897.5Q618 916 591 916Q577 916 569.5 910.0Q562 904 558 901Q572 897 584.5 888.0Q597 879 601 864Q606 847 608.0 830.0Q610 813 620 795Q628 779 642.0 762.0Q656 745 680 745ZM494 446Q507 454 522.0 462.0Q537 470 556 479Q582 490 606.0 502.0Q630 514 652 527Q661 531 670 538V631H668Q644 631 617.5 617.0Q591 603 566.0 581.5Q541 560 521 537Q506 519 494 498ZM690 553Q714 574 714 592Q714 603 709.0 613.5Q704 624 690 628ZM68 20H312V478H68ZM454 417 475 433V462Q468 449 462.5 437.0Q457 425 454 417ZM190 275Q162 275 142.5 294.5Q123 314 123 342Q123 370 142.5 389.5Q162 409 190 409Q218 409 237.5 389.5Q257 370 257 342Q257 314 237.5 294.5Q218 275 190 275ZM421 370Q441 376 464 376Q475 376 485.5 375.0Q496 374 506 370Q517 381 517 393H411Q411 387 414.0 381.0Q417 375 421 370ZM190 294Q210 294 224.0 308.5Q238 323 238 342Q238 362 224.0 376.0Q210 390 190 390Q171 390 157.0 376.0Q143 362 143 342Q143 323 157.0 308.5Q171 294 190 294ZM463 218Q484 218 500.5 229.5Q517 241 527.0 258.5Q537 276 537 292Q537 327 515.5 342.0Q494 357 463 357Q433 357 411.5 342.0Q390 327 390 292Q390 276 400.0 258.5Q410 241 426.5 229.5Q443 218 463 218ZM190 88Q162 88 142.5 107.5Q123 127 123 155Q123 183 142.5 203.0Q162 223 190 223Q218 223 237.5 203.0Q257 183 257 155Q257 127 237.5 107.5Q218 88 190 88Z"/></svg></span><span class="lb">신청</span></button>
   </nav>
@@ -762,11 +814,11 @@ footer .wsun{width:220px;margin:50px auto 14px;opacity:.85}
   </div>
 
   <div class="frame reserved rv" style="margin-top:16px">
-    <span class="k">CLOSED · 마감 12</span>
-    <b>세트 · 이시스 · 호루스 · 케크 · 누트 · 세샤트 · 셀케트 · 콘수 · 네페르툼 · 슈 · 오시리스 · 네프티스</b>
+    <span class="k">CLOSED · 마감 13</span>
+    <b>세트 · 이시스 · 호루스 · 케크 · 누트 · 세샤트 · 셀케트 · 콘수 · 네페르툼 · 슈 · 오시리스 · 네프티스 · 소프데트</b>
   </div>
 
-  <div class="listtitle"><span class="eyebrow">Open Seats · 모집 신격 18</span><div class="muted" style="font-size:12.5px;margin-top:6px">총 30신격 중 12신격 마감</div><p class="muted" style="font-size:12px;line-height:1.8;margin:10px 0 0">※ 공석 현황은 업데이트가 다소 늦을 수 있습니다.<br>원하는 캐릭터의 자리가 비어 있는지 확인하고 싶다면 공식 계정 <a href="https://x.com/land_ofgods" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid var(--gold-d)">@land_ofgods</a> DM으로 문의해 주세요.</p></div>
+  <div class="listtitle"><span class="eyebrow">Open Seats · 모집 신격 17</span><div class="muted" style="font-size:12.5px;margin-top:6px">총 30신격 중 13신격 마감</div><p class="muted" style="font-size:12px;line-height:1.8;margin:10px 0 0">※ 공석 현황은 업데이트가 다소 늦을 수 있습니다.<br>원하는 캐릭터의 자리가 비어 있는지 확인하고 싶다면 공식 계정 <a href="https://x.com/land_ofgods" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid var(--gold-d)">@land_ofgods</a> DM으로 문의해 주세요.</p></div>
   <div class="listhead"><span>No.</span><span>신명</span><span>관장 영역</span><span>상징</span></div>
   <div class="collar" aria-hidden="true"></div>
   <div class="list" id="godList"></div>
@@ -780,11 +832,78 @@ footer .wsun{width:220px;margin:50px auto 14px;opacity:.85}
     <div class="orn"><i></i><span class="glyph">𓋹</span><i></i></div>
   </div>
   <div id="hostList" class="block"></div>
+  <div style="text-align:center;margin-top:50px"><button class="xlink" data-go="bonds" style="cursor:pointer">운영진 관계 보기 →</button></div>
   <div class="frame contact" style="margin-top:90px">
     <div class="k">NOTICE · 안내</div>
     <p>운영진 캐릭터 역시 자유로운 교류에 참여합니다.<br>캐릭터의 역할은 <b>실제 운영진의 담당 파트와 무관</b>합니다.<br><span style="color:var(--mute);font-size:14px">건의사항이 생기면 <b>공식 계정</b>으로 연락해 주세요.</span></p>
     <a class="xlink" href="https://x.com/land_ofgods" target="_blank" rel="noopener">공식 계정 · @land_ofgods</a>
   </div>
+</div></section>
+
+<!-- ═══════════ 운영진 관계 ═══════════ -->
+<section class="panel" id="bonds" role="tabpanel"><div class="wrap" style="max-width:1000px">
+  <div class="head">
+    <div class="eyebrow">Chapter IV · Ties of the Hosts</div>
+    <h2 class="foil">운영진 관계</h2>
+    <div class="orn"><i></i><span class="glyph">𓍿</span><i></i></div>
+    <p class="muted" style="margin-top:18px;font-size:14px;line-height:1.9">네 주최자 사이에 오래전부터 얽혀 있던 인연.<br>아케트의 문이 열리기 전부터 이어진 두 갈래의 이야기입니다.</p>
+  </div>
+  <article class="bond rv teal">
+    <div class="bond-no">BOND I</div>
+    <div class="bond-top">
+      <div class="bp"><div class="bimg" data-img="ANUBIS_IMG"></div><b>아누비스</b><em>ANUBIS</em><small>사히르 엘샤리프</small></div>
+      <div class="bx"><i></i><span>×</span><i></i></div>
+      <div class="bp"><div class="bimg" data-img="BASTET_IMG"></div><b>바스테트</b><em>BASTET</em><small>사브리나 발렌타인</small></div>
+    </div>
+    <div class="bond-kw"><span>수천 년의 반복</span><span>다른 모양의 사랑</span><span>화해는 있으나 해결은 없는</span><span>식어 가는 쪽</span><span>열린 결말</span></div>
+    <p class="bond-line">사랑하기에는 너무 오래되었고,<br>남이 되기에는 너무 가까웠다.</p>
+    <div class="bond-body">
+      <div class="bond-h"><span>STORY</span>서사</div>
+      <div class="bond-story">
+        <p class="lead">싸우고, 멀어지고, 다시 붙고, 아무 일 없었다는 듯 지내다 또 싸운다.<br>수천 년 동안 서로를 끊어 내지도, 제대로 이어 가지도 못한 사이.<br>바스테트에게 화해란 관계의 회복이었지만,<br>아누비스에게 화해란 상처받을 기회를 다시 허락하는 일이었다.</p>
+        <div class="sides">
+          <div class="side an"><small>ANUBIS → BASTET</small><b>더는 반응하지 않는 사람</b><span>질투하지도, 화를 내지도 않는다. 그녀가 누구와 어울리든 관여하지 않고, 떠나겠다고 하면 붙잡지 않는다. 오래 눌러 온 감정이 무엇인지조차, 이제는 들여다보지 않으려 한다.</span></div>
+          <div class="side bs"><small>BASTET → ANUBIS</small><b>언제든 돌아갈 수 있는 곳</b><span>그의 곁은 편안하고, 무뚝뚝한 얼굴을 무너뜨리는 일은 즐겁다. 아무리 다투어도 먼저 팔에 매달리면 결국 받아 주었으니까. <em>— 그가 변한 이유가 자신이라는 것만은, 아직 모른다.</em></span></div>
+        </div>
+        <p>바스테트는 아누비스를 진심으로 좋아했다. 다만 아누비스가 원하는 사랑과 바스테트가 베푸는 사랑은 모양이 달랐다. 그는 그녀의 자유분방함에 상처받았고, 그녀는 자신을 이해하지 못하는 그가 답답했다. 사소한 말다툼부터 얼굴조차 보지 않는 긴 냉전까지, 두 사람은 수도 없이 싸웠다. 그리고 그럼에도, 결국 다시 만났다.</p>
+        <p>화해는 있었으나 해결은 없었다. 바스테트에게 반복되는 다툼은 사소한 사건이었지만, 아누비스에게는 하나씩 쌓여 가는 상처였다.</p>
+        <div class="dlg"><p class="bs"><b>바스테트</b><span>“너 질투 안 나?”</span></p><p class="an"><b>아누비스</b><span>“무엇을.”</span></p><p class="bs"><b>바스테트</b><span>“내가 다른 남자랑 저렇게 붙어 있었잖아.”</span></p><p class="an"><b>아누비스</b><span>“네가 즐거웠다면 됐어.”</span></p><p class="bs"><b>바스테트</b><span>“……너 진짜 재미없어졌다.”</span></p><p class="an"><b>아누비스</b><span>“다행이군.”</span></p><p class="bs"><b>바스테트</b><span>“뭐가?”</span></p><p class="an"><b>아누비스</b><span>“이제 나 때문에 불편할 일은 없을 테니.”</span></p></div>
+        <div class="tsep"><i></i><span>어쩌면, 사랑이 완전히 망가진 세계선에서</span><i></i></div>
+        <p class="ifp">억누르는 것과 잃어버리는 것을 끝내 구분하지 못하게 된 신. 그녀가 찾아와도 반갑지 않고, 떠나도 슬프지 않으며, 미워하지조차 않는다. 그제야 수많은 이의 사랑을 받아 온 바스테트는 처음으로 단 한 사람의 사랑을 갈구하게 된다.<br>하필 그가, 자신을 사랑하는 일에 지쳐 버린 뒤에야.</p>
+        <div class="dlg"><p class="bs"><b>바스테트</b><span>“다시 예전으로 돌아갈 수는 없을까?”</span></p><p class="an"><b>아누비스</b><span>“어느 때로.”</span></p><p class="bs"><b>바스테트</b><span>“네가 나 좋아했을 때.”</span></p><p class="an"><b>아누비스</b><span>“…….”</span></p><p class="bs"><b>바스테트</b><span>“이번에는 내가 잘할게. 정말로.”</span></p><p class="an"><b>아누비스</b><span>“그때의 내가 들었다면 기뻐했겠군.”</span></p><p class="bs"><b>바스테트</b><span>“지금은?”</span></p><p class="an"><b>아누비스</b><span>“잘 모르겠어. 기뻐해야 할 것 같은데.”</span></p></div>
+        <p class="after">— 혹은, 아직 늦지 않았을지도.</p>
+        <p class="coda">그는 그녀가 돌아올 때마다 용서했고,<br>그녀는 그가 용서할 때마다 자신이 사랑받고 있음을 확신했다.<br>그 용서가 언제까지 이어질지는, 아직 아무도 모른다.</p>
+      </div>
+    </div>
+  </article>
+  <article class="bond rv ember">
+    <div class="bond-no">BOND II</div>
+    <div class="bond-top">
+      <div class="bp"><div class="bimg" data-img="APOPHIS_IMG"></div><b>아포피스</b><em>APOPHIS</em><small>아자르 나세르</small></div>
+      <div class="bx"><i></i><span>×</span><i></i></div>
+      <div class="bp"><div class="bimg" data-img="RA_IMG"></div><b>라</b><em>RA</em><small>아서 카벤디시</small></div>
+    </div>
+    <div class="bond-kw"><span>질서 × 혼돈</span><span>대체할 수 없는 숙적</span><span>먼저 이끌린 쪽</span><span>끌림 혹은 집착</span><span>열린 결말</span></div>
+    <p class="bond-line">사랑이라 부르기에는 지나치게 적대적이고,<br>증오라 부르기에는 너무나 오랫동안 서로를 바라본 관계.</p>
+    <div class="bond-body">
+      <div class="bond-h"><span>STORY</span>서사</div>
+      <div class="bond-story">
+        <p class="lead">질서와 혼돈은 서로 대립하면서도, 서로의 존재를 규정한다.<br>라가 사라진다면 아포피스에게는 무너뜨릴 질서가 없어지고,<br>아포피스가 사라진다면 라에게는 맞서 싸워야 할 혼돈이 사라진다.</p>
+        <div class="sides">
+          <div class="side ap"><small>APOPHIS → RA</small><b>대체할 수 없는 숙적</b><span>증오에서 비롯된 관심인지, 오랜 대립이 낳은 집착인지 스스로도 구분하지 못한다. 다만 라의 무관심을 깨뜨리고 자신을 의식하게 만드는 일에는 유독 집요하다.</span></div>
+          <div class="side ra"><small>RA → APOPHIS</small><b>질서를 위협하는 오래된 혼돈</b><span>처음에는 그 감정에 응할 생각이 없었다. 그에게 아포피스는 그저 물리쳐야 할 어둠이었고, 그 이상도 이하도 아니었다. <em>— 적어도, 지금까지는.</em></span></div>
+        </div>
+        <p>하지만 영원은 길다. 언젠가는 라 역시 그의 부재를 신경 쓰게 될지도 모른다. 자신과 정반대의 본질을 지닌 존재에게 묘한 호기심을 느끼고, 오랜 대립 끝에 누구보다 깊이 서로를 이해하게 될지도.</p>
+        <p>혹은 끝내, 서로를 무너뜨려야 할 적으로만 남을지도 모른다. 자존심 강한 태양은 무엇 하나 쉽게 인정하지 않으니까.</p>
+        <div class="dlg"><p class="ap"><b>아포피스</b><span>“내가 없는 영원을 상상해 본 적 있나?”</span></p><p class="ra"><b>라</b><span>“더할 나위 없이 평화롭겠군.”</span></p><p class="ap"><b>아포피스</b><span>“수천 년을 나와 마주하고도 그런 대답이라니.”</span></p><p class="ra"><b>라</b><span>“수천 년이나 지났는데도 같은 질문을 하는 네가 더 놀랍군.”</span></p><p class="ap"><b>아포피스</b><span>“언젠가는 네가 먼저 나를 찾게 될 거야.”</span></p><p class="ra"><b>라</b><span>“네 착각까지 바로잡아 줄 의무는 없지.”</span></p></div>
+        <div class="tsep"><i></i><span>어쩌면, 오랜 시간이 흐른 뒤</span><i></i></div>
+        <div class="dlg"><p class="ap"><b>아포피스</b><span>“이번에는 네가 먼저 찾아왔군.”</span></p><p class="ra"><b>라</b><span>“그저 네가 지나치게 조용했을 뿐이다.”</span></p><p class="ap"><b>아포피스</b><span>“내가 그리웠다고 인정하는 게 그리도 어려운가?”</span></p><p class="ra"><b>라</b><span>“……여전히 말이 많군.”</span></p><p class="ap"><b>아포피스</b><span>“돌아가라고는 하지 않는군.”</span></p><p class="ra"><b>라</b><span>“네 마음대로 해라. 이번만큼은 모른 척해 줄 테니.”</span></p></div>
+        <p class="after">— 혹은, 그런 날은 영원히 오지 않을지도.</p>
+        <p class="coda">먼저 이끌린 것은 아포피스.<br>라가 끝내 그 감정에 답하게 될지, 서로 다른 길을 걷게 될지는<br>아직 아무도 모른다.</p>
+      </div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:60px"><button class="xlink" data-go="hosts" style="cursor:pointer">← 운영진 소개로 돌아가기</button></div>
 </div></section>
 
 <!-- ═══════════ 규칙 ═══════════ -->
@@ -818,9 +937,9 @@ footer .wsun{width:220px;margin:50px auto 14px;opacity:.85}
   <p class="center muted" style="margin-bottom:30px">분류를 선택하면 아래 양식이 바뀝니다.</p>
 
   <div class="roles">
-    <button class="role rv" data-kind="신"><div class="collar"></div><div class="seat"><span class="foil">16</span><em>/ 34</em></div><div class="left">남은 자리 <b>18</b></div><b>신</b><span class="d">관장 영역 고정<br>인간계 직업 중복 허용<small>운영진 4 · 마감 12</small></span></button>
-    <button class="role rv" data-kind="상류층 초청객"><div class="collar"></div><div class="seat"><span class="foil">0</span><em>/ 3</em></div><div class="left">남은 자리 <b>3</b></div><b>상류층 초청객</b><span class="d">직업 자유<br>콘셉트가 겹치면<br>후순서 신청자에게 조정 요청</span></button>
-    <button class="role rv" data-kind="궁전 사용인"><div class="collar"></div><div class="seat"><span class="foil">0</span><em>/ 2</em></div><div class="left">남은 자리 <b>2</b></div><b>사용인</b><span class="d">직책 택 1<br>선착순 · 중복 불허</span></button>
+    <button class="role rv" data-kind="신"><div class="collar"></div><div class="seat"><span class="foil">17</span><em>/ 34</em></div><div class="left">남은 자리 <b>17</b></div><b>신</b><span class="d">관장 영역 고정<br>인간계 직업 중복 허용<small>운영진 4 · 마감 13</small></span></button>
+    <button class="role rv" data-kind="상류층 초청객"><div class="collar"></div><div class="seat"><span class="foil">0</span><em>/ 3</em></div><div class="left">남은 자리 <b>3</b></div><span class="race">인간 · HUMAN</span><b>상류층 초청객</b><span class="d">직업 자유<br>콘셉트가 겹치면<br>후순서 신청자에게 조정 요청</span></button>
+    <button class="role rv" data-kind="궁전 사용인"><div class="collar"></div><div class="seat"><span class="foil">1</span><em>/ 2</em></div><div class="left">남은 자리 <b>1</b></div><span class="race">인간 · HUMAN</span><b>사용인</b><span class="d">직책 택 1<br>선착순 · 중복 불허<small>마감 1 · 라운지 바텐더</small></span></button>
     <button class="role rv" data-kind="반신"><div class="collar"></div><div class="seat"><span class="foil">0</span><em>/ 1</em></div><div class="left">남은 자리 <b>1</b></div><b>반신</b><span class="d">박해와 감찰 설정 숙지 필수<br>혈통 · 권능은 운영진과 협의<br>사전 참가 불가 · 1월 개장부터 활동<br><b style="display:inline;color:var(--gold-l);font-size:inherit;letter-spacing:.5px;font-weight:600">꾸준한 활동이 가능한 분만 지원</b></span></button>
   </div>
   <p class="center muted" style="margin-top:16px;font-size:12.5px;line-height:1.8">※ 공석 현황은 업데이트가 다소 늦을 수 있습니다.<br>원하는 캐릭터의 자리가 비어 있는지 확인하고 싶다면 공식 계정 <a href="https://x.com/land_ofgods" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid var(--gold-d)">@land_ofgods</a> DM으로 문의해 주세요.</p>
@@ -828,8 +947,8 @@ footer .wsun{width:220px;margin:50px auto 14px;opacity:.85}
   <div class="frame preentry rv">
     <div class="pe-k">PRE-ENTRY · 사전 참가</div>
     <div class="pe-row">
-      <div class="pe-num"><span class="foil">15</span><em>/ 15</em><small><b>정원 마감</b></small></div>
-      <div class="pe-txt"><p><b>2026년 12월 사전 활동(연회 준비)</b>부터 함께할 참가자 15명이 모두 확정되었습니다. 운영진 4명과 사전 참가 신격 11명입니다.</p>
+      <div class="pe-num"><span class="foil">16</span><em>/ 16</em><small><b>정원 마감</b></small></div>
+      <div class="pe-txt"><p><b>2026년 12월 사전 활동(연회 준비)</b>부터 함께할 참가자 16명이 모두 확정되었습니다. 운영진 4명과 사전 참가 신격 12명입니다.</p>
       <p class="muted">사전 참가 모집은 마감되었습니다. 지금부터 신청하는 참가자는 <b style="color:var(--gold-l)">2027년 1월 개장부터</b> 활동합니다. 사전 활동의 모습은 공식 계정에서 확인할 수 있습니다.</p></div>
     </div>
   </div>
@@ -858,7 +977,7 @@ footer .wsun{width:220px;margin:50px auto 14px;opacity:.85}
       <div class="pos"><b>3층 끝방 담당 시종</b><span>반신의 시중을 든다. 그리고 그 방에서 일어나는 일을 보고한다.</span></div>
       <div class="pos"><b>객실층 메이드</b><span>2층 객실을 돌보는 사용인. 닫힌 문 너머의 소리를 듣는 일이 잦다.</span></div>
       <div class="pos"><b>수석 요리사</b><span>만찬의 모든 접시를 책임진다.</span></div>
-      <div class="pos"><b>라운지 바텐더</b><span>밤의 라운지를 지키며, 취한 손님들의 비밀을 듣는다.</span></div>
+      <div class="pos closed"><b>라운지 바텐더<em class="cl">마감</em></b><span>밤의 라운지를 지키며, 취한 손님들의 비밀을 듣는다.</span></div>
       <div class="pos"><b>와인 셀러 소믈리에</b><span>지하 저장고의 열쇠를 가진 사람.</span></div>
       <div class="pos"><b>상주 의료인</b><span>2층 의무실을 지킨다. 다친 이유는 묻지 않는다.</span></div>
       <div class="pos"><b>정원사</b><span>온실과 장미 정원, 강변 산책로를 가꾼다.</span></div>
@@ -1124,7 +1243,7 @@ const gods = [
   ['네이트','NEITH','창조, 전쟁, 사냥, 직조','활과 화살'],
   ['셀케트','SELKET','독, 해독, 치유, 보호','전갈', 'closed'],
   ['세샤트','SESHAT','기록, 문자, 측량','일곱 갈래 문양', 'closed'],
-  ['소프데트','SOPDET','시리우스, 새해, 나일강 범람','별'],
+  ['소프데트','SOPDET','시리우스, 새해, 나일강 범람','별', 'closed'],
   ['세크메트','SEKHMET','전쟁, 파괴, 역병, 치유','사자, 태양 원반'],
   ['게브','GEB','대지, 지진, 식물','거위'],
   ['케프리','KHEPRI','아침 태양, 재생, 변화','스카라베'],
@@ -1292,6 +1411,9 @@ $$('.tilt').forEach(el => {
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12}) : null;
 $$('.rv').forEach((el,i) => { el.style.transitionDelay = ((i%4)*80)+'ms'; io ? io.observe(el) : el.classList.add('in'); });
 
+
+/* 운영진 관계 초상 */
+$$('[data-img]').forEach(el => { const m = {RA_IMG,BASTET_IMG,ANUBIS_IMG,APOPHIS_IMG}; const u = m[el.dataset.img]; if(u) el.style.backgroundImage = `url('${u}')`; });
 /* 메인 탭 전환 */
 const ids = $$('.panel').map(p => p.id);
 let first = true;
